@@ -1,296 +1,108 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import Container from '../components/common/Container';
-import PageHero from '../components/common/PageHero';
-import Button from '../components/common/Button';
-import { contactInfo } from '../data/navigation';
-import { fadeLeft, fadeRight } from '../utils/animations';
-import {
-  Phone,
-  Mail,
-  Building,
-  Send,
-  CheckCircle2,
-  ShieldCheck,
-} from 'lucide-react';
+import { pageWidth, sectionSpacing, textLink, button, outlineButton, detailCard, eyebrow } from '../styles/volga';
+import EnquiryForm from '../components/common/EnquiryForm';
+import AnimatedSection from '../components/common/AnimatedSection';
+import { contactInfo, quoteFormHash } from '../data/navigation';
+import { ArrowRight, BatteryCharging, Mail, PanelsTopLeft, Phone, Sun } from 'lucide-react';
 
-export default function Contact({ onNavigate }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    company: '',
-    email: '',
-    phone: '',
-    message: '',
-  });
+const exploreSolutions = [
+  {
+    title: 'Ground-Mount Solar',
+    description: 'Project and asset management services.',
+    href: '#/asset-management',
+    icon: Sun,
+  },
+  {
+    title: 'Rooftop Solar',
+    description: 'CAPEX and OPEX solutions.',
+    href: '#/services#rooftop',
+    icon: PanelsTopLeft,
+  },
+  {
+    title: 'BESS',
+    description: 'Battery energy storage systems.',
+    href: '#/bess',
+    icon: BatteryCharging,
+  },
+];
 
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
+export default function Contact() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#070A0F] text-white">
-      {/* Page Hero */}
-      <PageHero
-        title="Contact Us"
-        highlight="Us"
-        description="For project inquiries, partnerships, or service requests, please reach out to our team."
-        onNavigate={onNavigate}
-      />
-
-      {/* Contact Section (Exact Approved Copy) */}
-      <section className="py-20 lg:py-24 bg-[#070A0F] relative overflow-hidden border-b border-neutral-800 text-white">
-        <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
-
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left Column: Contact Information (5 cols) */}
-            <motion.div
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              className="lg:col-span-5 space-y-8"
-            >
-              <div>
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary mb-2 block">
-                  Get in Touch
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-                  Volga Solar Solutions
-                </h2>
-                <p className="mt-3 text-base text-neutral-300 leading-relaxed">
-                  For project inquiries, partnerships, or service requests, please reach out to our team.
-                </p>
-              </div>
-
-              {/* Contact Information Cards */}
-              <div className="space-y-4">
-                {/* Email Card */}
-                <div className="p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800 flex items-start gap-4 hover:border-primary/50 transition-colors shadow-xl group">
-                  <div className="w-12 h-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider block">
-                      Email
-                    </span>
-                    <a
-                      href={`mailto:${contactInfo.email}`}
-                      className="text-base font-bold text-white hover:text-primary transition-colors block mt-0.5"
-                    >
-                      {contactInfo.email}
-                    </a>
-                  </div>
-                </div>
-
-                {/* Phone Card */}
-                <div className="p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800 flex items-start gap-4 hover:border-primary/50 transition-colors shadow-xl group">
-                  <div className="w-12 h-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider block">
-                      Phone
-                    </span>
-                    <a
-                      href={`tel:${contactInfo.phone.replace(/\s+/g, '')}`}
-                      className="text-base font-bold text-white hover:text-primary transition-colors block mt-0.5"
-                    >
-                      {contactInfo.phoneDisplay}
-                    </a>
-                  </div>
-                </div>
-
-                {/* Company Card */}
-                <div className="p-6 rounded-2xl bg-neutral-900/90 border border-neutral-800 flex items-start gap-4 shadow-xl">
-                  <div className="w-12 h-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                    <Building className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider block">
-                      Company
-                    </span>
-                    <span className="text-base font-bold text-white block mt-0.5">
-                      {contactInfo.companyName}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Service Responsiveness Assurance */}
-              <div className="p-5 rounded-2xl bg-neutral-900/90 text-white border border-neutral-800 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-mono text-primary font-bold uppercase">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Prompt Technical Consultation</span>
-                </div>
-                <p className="text-xs text-neutral-300 leading-relaxed font-normal">
-                  Our engineering and asset management teams evaluate each solar requirement to provide tailored technical and commercial guidance.
-                </p>
-              </div>
-            </motion.div>
-
-            {/* Right Column: Inquiry Form (7 cols) */}
-            <motion.div
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              className="lg:col-span-7"
-            >
-              <div className="p-8 sm:p-10 rounded-3xl bg-[#0B0F17] border border-neutral-800 shadow-2xl relative overflow-hidden">
-                <div className="mb-8">
-                  <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block mb-1">
-                    Direct Inquiry
-                  </span>
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-                    Inquiry Form
-                  </h3>
-                  <p className="text-sm text-neutral-400 mt-1">
-                    Please provide your details below and our team will get in touch with you.
-                  </p>
-                </div>
-
-                {submitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="p-8 rounded-2xl bg-neutral-900 border border-primary/40 text-center"
-                  >
-                    <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-3" />
-                    <h4 className="text-xl font-bold text-white">
-                      Inquiry Submitted Successfully
-                    </h4>
-                    <p className="text-sm text-neutral-300 mt-2 max-w-md mx-auto leading-relaxed">
-                      Thank you for contacting Volga Solar Solutions. Our team has received your message and will reach out to you shortly.
-                    </p>
-                    <div className="mt-6">
-                      <Button
-                        variant="primary"
-                        size="sm"
-                        onClick={() => {
-                          setSubmitted(false);
-                          setFormData({
-                            name: '',
-                            company: '',
-                            email: '',
-                            phone: '',
-                            message: '',
-                          });
-                        }}
-                      >
-                        Submit Another Inquiry
-                      </Button>
-                    </div>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    {/* Name */}
-                    <div>
-                      <label className="text-xs font-bold text-white block mb-1.5 font-mono">
-                        Name <span className="text-primary">*</span>
-                      </label>
-                      <input
-                        required
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="Your Name"
-                        className="w-full px-4 py-3.5 rounded-xl border border-neutral-700 bg-neutral-950 text-white placeholder-neutral-500 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm"
-                      />
-                    </div>
-
-                    {/* Company */}
-                    <div>
-                      <label className="text-xs font-bold text-white block mb-1.5 font-mono">
-                        Company <span className="text-primary">*</span>
-                      </label>
-                      <input
-                        required
-                        type="text"
-                        name="company"
-                        value={formData.company}
-                        onChange={handleChange}
-                        placeholder="Your Company"
-                        className="w-full px-4 py-3.5 rounded-xl border border-neutral-700 bg-neutral-950 text-white placeholder-neutral-500 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm"
-                      />
-                    </div>
-
-                    {/* Email */}
-                    <div>
-                      <label className="text-xs font-bold text-white block mb-1.5 font-mono">
-                        Email <span className="text-primary">*</span>
-                      </label>
-                      <input
-                        required
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="name@company.com"
-                        className="w-full px-4 py-3.5 rounded-xl border border-neutral-700 bg-neutral-950 text-white placeholder-neutral-500 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm"
-                      />
-                    </div>
-
-                    {/* Phone */}
-                    <div>
-                      <label className="text-xs font-bold text-white block mb-1.5 font-mono">
-                        Phone <span className="text-primary">*</span>
-                      </label>
-                      <input
-                        required
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        placeholder="+91 XXXXX XXXXX"
-                        className="w-full px-4 py-3.5 rounded-xl border border-neutral-700 bg-neutral-950 text-white placeholder-neutral-500 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm"
-                      />
-                    </div>
-
-                    {/* Message */}
-                    <div>
-                      <label className="text-xs font-bold text-white block mb-1.5 font-mono">
-                        Message <span className="text-primary">*</span>
-                      </label>
-                      <textarea
-                        required
-                        rows="4"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Your message..."
-                        className="w-full px-4 py-3.5 rounded-xl border border-neutral-700 bg-neutral-950 text-white placeholder-neutral-500 text-sm transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm"
-                      />
-                    </div>
-
-                    {/* Submit Button */}
-                    <div className="pt-2">
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        size="lg"
-                        icon={Send}
-                        className="w-full sm:w-auto shadow-glow-red"
-                      >
-                        Submit
-                      </Button>
-                    </div>
-                  </form>
-                )}
-              </div>
-            </motion.div>
+    <>
+      {/* 01. Main Contact Section + 02. Inquiry Form */}
+      <section
+        className={`
+          ${pageWidth} ${sectionSpacing} grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] items-start
+          gap-[clamp(24px,5vw,65px)] [&_h1]:[text-wrap:initial] compact:grid-cols-1
+        `}
+        aria-labelledby="contact-title"
+      >
+        <div className="space-y-6">
+          <div>
+            <p className={eyebrow}>Get in Touch</p>
+            <h1 id="contact-title">{contactInfo.companyName}</h1>
+            <p className="mt-3">
+              For project inquiries, partnerships, or service requests, please reach out to our team.
+            </p>
           </div>
-        </Container>
+
+          <div className="grid gap-3 rounded-xl border border-[var(--brand-line)] bg-surface p-5">
+            <div className="flex items-center gap-3 text-sm">
+              <Mail size={18} className="text-primary shrink-0" aria-hidden="true" />
+              <div>
+                <span className="block text-xs font-bold uppercase tracking-wider text-copy">Email</span>
+                <a className={textLink} href={'mailto:' + contactInfo.email}>{contactInfo.email}</a>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 text-sm">
+              <Phone size={18} className="text-primary shrink-0" aria-hidden="true" />
+              <div>
+                <span className="block text-xs font-bold uppercase tracking-wider text-copy">Phone</span>
+                <span className="font-semibold text-heading">{contactInfo.phoneDisplay}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-2.5 [padding:clamp(18px,2.5vw,28px)] [border:1px_solid_var(--brand-line)] rounded-[7px] bg-white">
+            <h3 className="text-lg font-extrabold">Quick Actions</h3>
+            <p className="text-sm text-copy">Request a tailored project quotation or explore career opportunities.</p>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <a className={button} href={quoteFormHash} aria-haspopup="dialog">Request a Quote</a>
+              <a className={outlineButton} href="#/careers#apply">Job Enquiry</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 className="mb-3 text-xl font-extrabold text-heading">Inquiry Form</h3>
+          <EnquiryForm contact />
+        </div>
       </section>
-    </div>
+
+      {/* 04. Explore Our Solutions. */}
+      <section className="bg-surface [border-top:1px_solid_var(--brand-line)]" aria-labelledby="explore-solutions-title">
+        <div className={`${pageWidth} ${sectionSpacing}`}>
+          <div className="mb-8">
+            <p className={eyebrow}>Our Services</p>
+            <h2 id="explore-solutions-title">Explore Our <span>Solutions.</span></h2>
+          </div>
+          <AnimatedSection as="div" stagger={100} margin="-40px" className="grid grid-cols-3 gap-5 compact:grid-cols-1">
+            {exploreSolutions.map(({ title, description, href, icon: Icon }) => (
+              <a key={title} href={href} className={`${detailCard} group flex flex-col justify-between`}>
+                <div>
+                  <div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-primary/15 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                    <Icon size={20} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-extrabold text-heading group-hover:text-primary transition-colors">{title}</h3>
+                  <p className="mt-2 text-sm text-copy leading-relaxed">{description}</p>
+                </div>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary-deep">
+                  Explore <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </AnimatedSection>
+        </div>
+      </section>
+    </>
   );
 }

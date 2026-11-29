@@ -1,10 +1,9 @@
+import AnimatedSection from '../components/common/AnimatedSection';
+import { detailSection, blueprint, detailCard } from '../styles/volga';
 import React from 'react';
-import { motion } from 'framer-motion';
 import Container from '../components/common/Container';
-import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
 import { rooftopCapexData } from '../data/services';
-import { fadeUp, staggerContainer, fadeLeft, fadeRight } from '../utils/animations';
 import {
   Zap,
   TrendingDown,
@@ -13,51 +12,41 @@ import {
   Check,
 } from 'lucide-react';
 
-export default function RooftopCAPEX({ onNavigate }) {
+export default function RooftopCAPEX() {
   const benefitIcons = [TrendingDown, TrendingUp, ShieldCheck, Zap];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#070A0F] text-white">
-      {/* Page Hero */}
-      <PageHero
-        title={rooftopCapexData.title}
-        highlight="CAPEX Model"
-        description="End to end EPC services for commercial and industrial rooftop solar installations."
-        onNavigate={onNavigate}
-      />
-
+    <div className={`
+      [&>.detail-section:nth-of-type(even)]:bg-surface [&_.font-mono]:[font-family:inherit] flex flex-col
+      min-h-screen bg-white text-neutral-950
+    `}>
       {/* Model Overview Section */}
-      <section className="py-20 lg:py-24 bg-[#070A0F] border-b border-neutral-800 relative overflow-hidden">
-        <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
+      <section className={`${detailSection} bg-white border-b border-neutral-200 relative overflow-hidden`}>
+        <div className={`absolute inset-0 ${blueprint} opacity-30 pointer-events-none`} />
 
         <Container className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
-            <motion.div
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
+            <AnimatedSection as="div" direction="left" margin="-60px"
               className="lg:col-span-6 space-y-5"
             >
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/20 text-primary border border-primary/30 font-mono">
+              <span className={`
+                inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider
+                bg-primary/20 text-primary border border-primary/30 font-mono
+              `}>
                 Direct Ownership Model
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
                 Turnkey EPC Solutions
-              </h2>
-              <p className="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
+              </h1>
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
                 {rooftopCapexData.subIntro}
               </p>
-            </motion.div>
+            </AnimatedSection>
 
-            <motion.div
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
+            <AnimatedSection as="div" direction="right" margin="-60px"
               className="lg:col-span-6"
             >
-              <div className="rounded-3xl overflow-hidden shadow-2xl border border-neutral-800">
+              <div className="rounded-3xl overflow-hidden shadow-2xl border border-neutral-200">
                 <video
                   src="/videos/capexPage.mp4"
                   autoPlay
@@ -67,98 +56,87 @@ export default function RooftopCAPEX({ onNavigate }) {
                   className="w-full h-72 sm:h-80 object-cover"
                 />
               </div>
-            </motion.div>
+            </AnimatedSection>
           </div>
         </Container>
       </section>
 
       {/* Our EPC Scope */}
-      <section className="py-24 bg-[#070A0F] relative border-b border-neutral-800 text-white">
+      <section className={`${detailSection} bg-white relative border-b border-neutral-200 text-neutral-950`}>
         <Container>
           <SectionHeading
             badge="Execution Framework"
             title="Our EPC Scope"
             highlight="EPC Scope"
-            dark
             align="center"
-            className="mb-16"
+            className="mb-9"
           />
 
-          <motion.div
-            variants={staggerContainer(0.1, 0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
+          <AnimatedSection as="div" stagger={100} margin="-60px"
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto"
           >
             {rooftopCapexData.scope.map((item, idx) => (
-              <motion.div
+              <div
                 key={idx}
-                variants={fadeUp}
-                whileHover={{ y: -6 }}
-                className="p-7 rounded-2xl bg-neutral-900 border border-neutral-800 shadow-xl hover:border-primary/50 transition-all flex items-start gap-4"
+                className={`motion-safe:hover:[translate:0_-6px] ${detailCard} flex items-start gap-4`}
               >
                 <div className="w-10 h-10 rounded-xl bg-primary/20 text-primary font-bold flex items-center justify-center shrink-0 font-mono">
                   0{idx + 1}
                 </div>
                 <div>
-                  <span className="text-xs font-mono font-bold text-neutral-400 block mb-1">
+                  <span className="text-xs font-mono font-bold text-neutral-600 block mb-1">
                     Stage 0{idx + 1}
                   </span>
-                  <h3 className="text-base font-bold text-white leading-snug">
+                  <h3 className="text-base font-bold text-neutral-950 leading-snug">
                     {item}
                   </h3>
                 </div>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </AnimatedSection>
         </Container>
       </section>
 
       {/* Benefits */}
-      <section className="py-24 bg-[#070A0F] relative border-b border-neutral-800 text-white">
+      <section className={`${detailSection} bg-white relative border-b border-neutral-200 text-neutral-950`}>
         <Container>
           <SectionHeading
             badge="Advantages"
             title="Benefits"
             highlight="Benefits"
-            dark
             align="center"
-            className="mb-16"
+            className="mb-9"
           />
 
-          <motion.div
-            variants={staggerContainer(0.12, 0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
+          <AnimatedSection as="div" stagger={120} margin="-60px"
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
           >
             {rooftopCapexData.benefits.map((benefit, idx) => {
               const Icon = benefitIcons[idx] || Check;
               return (
-                <motion.div
+                <div
                   key={idx}
-                  variants={fadeUp}
-                  whileHover={{ y: -6 }}
-                  className="p-7 rounded-2xl bg-neutral-900 border border-neutral-800 shadow-xl hover:border-primary/50 transition-all flex flex-col justify-between group"
+                  className={`motion-safe:hover:[translate:0_-6px] ${detailCard} flex flex-col justify-between group`}
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center mb-5 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
+                    <div className={`
+                      w-12 h-12 rounded-xl bg-primary/20 text-primary flex items-center justify-center mb-5 group-hover:bg-primary
+                      group-hover:text-white transition-colors duration-200
+                    `}>
                       <Icon className="w-6 h-6" />
                     </div>
-                    <h3 className="text-lg font-bold text-white group-hover:text-primary transition-colors">
+                    <h3 className="text-lg font-bold text-neutral-950 group-hover:text-primary transition-colors">
                       {benefit}
                     </h3>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-neutral-800 flex items-center gap-1.5 text-xs font-mono font-semibold text-primary">
+                  <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center gap-1.5 text-xs font-mono font-semibold text-primary">
                     <Check className="w-4 h-4" />
                     <span>CAPEX Benefit</span>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
-          </motion.div>
+          </AnimatedSection>
         </Container>
       </section>
     </div>

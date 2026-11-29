@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Container from '../common/Container';
 import {
   Coins,
@@ -13,14 +12,14 @@ import {
  * Clean, visual comparison of CAPEX vs OPEX with high-res imagery.
  * Concise, uncluttered, and directly focused on the core financial differences.
  */
-export default function CapexVsOpexSection({ onNavigate }) {
+export default function CapexVsOpexSection({ onNavigate: _onNavigate } = {}) {
   const [model, setModel] = useState('capex'); // 'capex' | 'opex'
 
   const models = [
     {
       id: 'capex',
-      title: 'CAPEX (Asset Ownership)',
-      desc: '100% solar asset ownership on your balance sheet with rapid 3–4 year payback and decades of free energy.',
+      title: 'Rooftop Solar – CAPEX Model',
+      desc: 'Under the CAPEX model, Volga Solar Solutions designs and installs rooftop solar systems where the customer owns the asset and benefits from long-term energy savings.',
       icon: Coins,
       accentBg: 'bg-[#C0020F]/15 text-[#C0020F]',
       activeBorder: 'border-[#C0020F]/90 shadow-[0_0_24px_rgba(192,2,15,0.25)]',
@@ -28,18 +27,18 @@ export default function CapexVsOpexSection({ onNavigate }) {
       pointColor: 'text-[#C0020F]',
       image: '/images/capex-model.jpg',
       imageAlt: 'CAPEX Rooftop Solar Facility Asset',
-      badge: '40% TAX DEPRECIATION',
+      badge: 'ASSET OWNERSHIP',
       points: [
-        '40% accelerated tax depreciation (Year 1)',
-        '3–4 years full capital payback',
-        'Decades of virtually free clean power',
+        'Reduced electricity costs',
+        'Attractive long-term return on investment',
+        'Clean and sustainable energy generation & cost stability',
       ],
       ctaPage: 'rooftop-capex',
     },
     {
       id: 'opex',
-      title: 'OPEX / RESCO (Zero Upfront)',
-      desc: 'Volga finances, builds, and maintains the plant. You pay only for delivered power at a 30–50% discount.',
+      title: 'Rooftop Solar – OPEX Model',
+      desc: 'The OPEX model allows businesses to adopt solar power without investing capital in the solar installation. Volga installs and owns the plant while the customer purchases electricity generated.',
       icon: BadgePercent,
       accentBg: 'bg-[#19ABCF]/15 text-[#19ABCF]',
       activeBorder: 'border-[#19ABCF]/90 shadow-[0_0_24px_rgba(25,171,207,0.28)]',
@@ -47,11 +46,11 @@ export default function CapexVsOpexSection({ onNavigate }) {
       pointColor: 'text-[#19ABCF]',
       image: '/images/opex-model.jpg',
       imageAlt: 'OPEX RESCO Solar Operations & Maintenance',
-      badge: '30–50% TARIFF SAVINGS',
+      badge: 'ZERO INVESTMENT',
       points: [
-        '₹0 upfront capital & zero balance sheet debt',
-        'Immediate 30–50% cheaper electricity rates',
-        '100% maintenance & performance on Volga',
+        'No upfront investment (zero capital required)',
+        'Immediate electricity cost savings',
+        'Zero maintenance responsibility & predictable long-term costs',
       ],
       ctaPage: 'rooftop-opex',
     },
@@ -65,7 +64,11 @@ export default function CapexVsOpexSection({ onNavigate }) {
       className="relative py-14 sm:py-18 lg:py-20 bg-[#070A0F] text-white overflow-hidden"
     >
       {/* Background Subtle Ambient Glows */}
-      <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
+      <div className={`
+        absolute inset-0 [background-size:48px_48px]
+        [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]
+        opacity-30 pointer-events-none
+      `} />
       <div className="absolute top-1/4 right-1/4 w-[450px] h-[450px] bg-[#C0020F]/15 blur-[150px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/4 left-1/4 w-[450px] h-[450px] bg-[#19ABCF]/12 blur-[150px] pointer-events-none rounded-full" />
 
@@ -74,13 +77,13 @@ export default function CapexVsOpexSection({ onNavigate }) {
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
-            CAPEX{' '}
+            Rooftop Solar:{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C0020F] via-[#E25121] to-[#19ABCF]">
-              vs. OPEX (RESCO)
+              CAPEX vs. OPEX
             </span>
           </h2>
           <p className="text-sm sm:text-base text-slate-300">
-            Choose full asset ownership with accelerated tax depreciation, or zero upfront capital with guaranteed tariff savings.
+            Solar rooftop is not a requirement but an essential for reduced power bills. Choose full asset ownership or zero-investment solar power solutions.
           </p>
         </div>
 
@@ -149,14 +152,9 @@ export default function CapexVsOpexSection({ onNavigate }) {
 
               {/* 16:9 Image Viewport with Dynamic Transition */}
               <div className="relative w-full aspect-video bg-[#070A0F] overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.div
+                  <div
                     key={model}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.3, ease: 'easeOut' }}
-                    className="absolute inset-0"
+                    className="motion-safe:animate-reveal-frame absolute inset-0"
                   >
                     <img
                       src={active.image}
@@ -166,8 +164,7 @@ export default function CapexVsOpexSection({ onNavigate }) {
 
                     {/* Gradient Vignette for Readability */}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#070A0F] via-[#070A0F]/30 to-transparent" />
-                  </motion.div>
-                </AnimatePresence>
+                  </div>
               </div>
             </div>
           </div>
@@ -179,12 +176,12 @@ export default function CapexVsOpexSection({ onNavigate }) {
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-slate-400 font-mono text-[11px]">
-                  <th className="py-2.5 px-3 w-1/4">Key Benefit</th>
+                  <th className="py-2.5 px-3 w-1/4">Key Comparison</th>
                   <th className="py-2.5 px-3 w-[37.5%] text-[#C0020F] font-bold">
-                    CAPEX Benefits
+                    CAPEX Model
                   </th>
                   <th className="py-2.5 px-3 w-[37.5%] text-[#19ABCF] font-bold">
-                    OPEX (RESCO) Benefits
+                    OPEX Model
                   </th>
                 </tr>
               </thead>
@@ -192,23 +189,23 @@ export default function CapexVsOpexSection({ onNavigate }) {
                 {[
                   {
                     feature: 'Initial Investment',
-                    capex: 'Full asset purchase (self-funded or green loan)',
-                    opex: '₹0 upfront capital (100% Volga funded)',
+                    capex: 'Customer owns the asset with attractive long-term ROI',
+                    opex: 'No upfront investment (zero-investment solar solution)',
                   },
                   {
-                    feature: 'Tax Benefits',
-                    capex: '40% accelerated tax depreciation (Section 32)',
-                    opex: '100% tax-deductible operating power bill',
+                    feature: 'Plant Ownership',
+                    capex: 'Customer owns the asset; Volga delivers end-to-end EPC',
+                    opex: 'Volga Solar Solutions installs, owns, and operates the system',
                   },
                   {
-                    feature: 'Energy Savings',
-                    capex: '3–4 year payback, free power for years 5–25',
-                    opex: 'Immediate 30–50% tariff savings from Day 1',
+                    feature: 'Electricity Cost Impact',
+                    capex: 'Reduced electricity costs with clean energy cost stability',
+                    opex: 'Immediate electricity cost savings & predictable electricity costs',
                   },
                   {
-                    feature: 'Maintenance & Risk',
-                    capex: 'Owned asset with standard turnkey warranty',
-                    opex: '100% Volga-managed O&M and generation risk',
+                    feature: 'Maintenance & Responsibility',
+                    capex: 'End-to-end EPC engineering and high-quality equipment',
+                    opex: 'Zero maintenance responsibility for the customer',
                   },
                 ].map((row, idx) => (
                   <tr key={idx} className="hover:bg-white/[0.02] transition-colors">

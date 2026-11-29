@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+﻿import { useEffect, useLayoutEffect, useState } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ErrorBoundary from './components/common/ErrorBoundary';
-// Pages
+import QuoteDialog from './components/common/QuoteDialog';
 import Home from './pages/Home';
 import About from './pages/About';
 import AssetManagement from './pages/AssetManagement';
@@ -15,109 +14,89 @@ import Projects from './pages/Projects';
 import CSR from './pages/CSR';
 import Careers from './pages/Careers';
 import Contact from './pages/Contact';
+import ServiceOverview from './components/common/ServiceOverview';
+import { quoteFormAnchor, quoteFormHash } from './data/navigation';
+
+const pages = {
+  home: Home,
+  about: About,
+  services: ServiceOverview,
+  'asset-management': AssetManagement,
+  'rooftop-capex': RooftopCAPEX,
+  'rooftop-opex': RooftopOPEX,
+  bess: BESS,
+  procurement: Procurement,
+  projects: Projects,
+  csr: CSR,
+  careers: Careers,
+  contact: Contact,
+};
+
+function navigate(page) {
+  const hash = '#/' + page;
+  if (window.location.hash !== hash) {
+    window.location.hash = hash;
+  } else {
+    const anchor = page.split('#')[1];
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+    else window.scrollTo({ top: 0 });
+  }
+}
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState(() => {
-    // Read from window hash if available
-    const hash = window.location.hash.replace('#/', '').replace('#', '');
-    if (hash && hash.split('?')[0]) {
-      return hash.split('?')[0].split('#')[0];
-    }
-    return 'home';
-  });
+  const [hash, setHash] = useState(window.location.hash);
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const [route, anchor] = hash.replace(/^#\/?/, '').split('?')[0].split('#');
+  const currentPage = Object.hasOwn(pages, route) ? route : 'home';
+  const Page = pages[currentPage];
+  const quoteLinked = currentPage === 'home' && anchor === quoteFormAnchor;
 
-  // Handle browser back/forward events
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#/', '').replace('#', '');
-      const page = hash.split('?')[0].split('#')[0] || 'home';
-      setCurrentPage(page);
-
-      // Handle anchor scroll if present
-      if (hash.includes('#')) {
-        const anchorId = hash.split('#')[1];
-        const el = document.getElementById(anchorId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    const updateRoute = () => {
+      setHash(window.location.hash);
+      setQuoteOpen(false);
     };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', updateRoute);
+    return () => window.removeEventListener('hashchange', updateRoute);
   }, []);
 
-  const handleNavigate = (page) => {
-    if (page.includes('#')) {
-      const [pageName, anchor] = page.split('#');
-      setCurrentPage(pageName || 'home');
-      window.location.hash = `#/${page}`;
-      setTimeout(() => {
-        const el = document.getElementById(anchor);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-      return;
-    }
+  useLayoutEffect(() => {
+    if (quoteLinked) return;
+    const destination = anchor && document.getElementById(anchor);
+    if (destination) destination.scrollIntoView({ behavior: 'instant' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [hash, anchor, quoteLinked]);
 
-    setCurrentPage(page);
-    window.location.hash = `#/${page}`;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case 'home':
-        return <Home onNavigate={handleNavigate} />;
-      case 'about':
-        return <About onNavigate={handleNavigate} />;
-      case 'asset-management':
-        return <AssetManagement onNavigate={handleNavigate} />;
-      case 'rooftop-capex':
-        return <RooftopCAPEX onNavigate={handleNavigate} />;
-      case 'rooftop-opex':
-        return <RooftopOPEX onNavigate={handleNavigate} />;
-      case 'bess':
-        return <BESS onNavigate={handleNavigate} />;
-      case 'procurement':
-        return <Procurement onNavigate={handleNavigate} />;
-      case 'projects':
-        return <Projects onNavigate={handleNavigate} />;
-      case 'csr':
-        return <CSR onNavigate={handleNavigate} />;
-      case 'careers':
-        return <Careers onNavigate={handleNavigate} />;
-      case 'contact':
-        return <Contact onNavigate={handleNavigate} />;
-      default:
-        return <Home onNavigate={handleNavigate} />;
+  function handleLinkClick(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const href = event.target.closest('a[href^="#/"]')?.getAttribute('href');
+    if (href === quoteFormHash) {
+      event.preventDefault();
+      setQuoteOpen(true);
+    } else if (href && href === window.location.hash) {
+      event.preventDefault();
+      navigate(href.slice(2));
     }
-  };
+  }
+
+  function closeQuote() {
+    setQuoteOpen(false);
+    if (quoteLinked) {
+      window.history.replaceState(window.history.state, '', '#/home');
+      setHash(window.location.hash);
+    }
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-body selection:bg-primary selection:text-white">
-
-      {/* 2. Premium Sticky Navigation */}
-      <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
-
-      {/* 3. Page Content with Entrance Transition */}
+    <div className="min-h-screen flex flex-col bg-background text-body selection:bg-primary selection:text-white" onClick={handleLinkClick}>
+      <Navbar key={currentPage} currentPage={currentPage} />
       <main className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentPage}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.28, ease: 'easeInOut' }}
-          >
-            <ErrorBoundary>
-              {renderPage()}
-            </ErrorBoundary>
-          </motion.div>
-        </AnimatePresence>
+        <ErrorBoundary key={currentPage}>
+          <Page onNavigate={navigate} fullPage />
+        </ErrorBoundary>
       </main>
-
-      {/* 4. Premium Dark Footer */}
-      <Footer onNavigate={handleNavigate} />
+      <Footer />
+      {(quoteOpen || quoteLinked) && <QuoteDialog onClose={closeQuote} />}
     </div>
   );
 }

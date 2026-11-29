@@ -10,9 +10,9 @@ export default function Container({
   const maxSizes = {
     sm: 'max-w-3xl',
     md: 'max-w-5xl',
-    lg: 'max-w-6xl',
-    xl: 'max-w-7xl',
-    '2xl': 'max-w-[1400px]',
+    lg: 'max-w-[1050px]',
+    xl: 'max-w-[1160px]',
+    '2xl': 'max-w-[1220px]',
     full: 'max-w-full',
   };
 

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { navLinks, contactInfo } from '../../data/navigation';
 import Button from '../common/Button';
 import {
@@ -32,25 +31,17 @@ export default function MobileMenu({ isOpen, onClose, currentPage, onNavigate })
   };
 
   return (
-    <AnimatePresence>
       {isOpen && (
         <>
           {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+          <div
             onClick={onClose}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
+            className="motion-safe:animate-reveal-fade fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden"
           />
 
           {/* Drawer */}
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#070A0F] z-50 shadow-2xl flex flex-col overflow-y-auto lg:hidden border-l border-white/10 text-white"
+          <div
+            className="motion-safe:animate-reveal-drawer fixed top-0 right-0 bottom-0 w-full max-w-sm bg-[#070A0F] z-50 shadow-2xl flex flex-col overflow-y-auto lg:hidden border-l border-white/10 text-white"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-5 border-b border-white/10 bg-[#0A0E17]">
@@ -89,13 +80,9 @@ export default function MobileMenu({ isOpen, onClose, currentPage, onNavigate })
                         />
                       </button>
 
-                      <AnimatePresence>
                         {servicesExpanded && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            className="pl-3 pr-1 py-1 space-y-1 overflow-hidden"
+                          <div
+                            className="motion-safe:animate-reveal-fade pl-3 pr-1 py-1 space-y-1 overflow-hidden"
                           >
                             {item.children.map((sub) => {
                               const SubIcon = iconMap[sub.icon] || Zap;
@@ -128,9 +115,8 @@ export default function MobileMenu({ isOpen, onClose, currentPage, onNavigate })
                                 </button>
                               );
                             })}
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
                     </div>
                   );
                 }
@@ -183,9 +169,8 @@ export default function MobileMenu({ isOpen, onClose, currentPage, onNavigate })
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </>
       )}
-    </AnimatePresence>
   );
 }

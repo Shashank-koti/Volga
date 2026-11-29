@@ -1,144 +1,140 @@
+import AnimatedSection from '../components/common/AnimatedSection';
+import { detailSection, blueprint, pageWidth, sectionSpacing } from '../styles/volga';
 import React from 'react';
-import { motion } from 'framer-motion';
 import Container from '../components/common/Container';
-import PageHero from '../components/common/PageHero';
 import SectionHeading from '../components/common/SectionHeading';
-import Button from '../components/common/Button';
-import { fadeUp, staggerContainer } from '../utils/animations';
+import EnquiryForm from '../components/common/EnquiryForm';
 import {
   Sun,
   Wrench,
   Briefcase,
   BarChart3,
-  ArrowRight,
-  Send,
   CheckCircle2,
+  Compass,
 } from 'lucide-react';
 
 export default function Careers({ onNavigate }) {
   const careerAreas = [
     {
-      title: 'Solar engineering',
+      title: 'Solar Engineering',
       icon: Sun,
-      desc: 'System design, engineering blueprints, electrical architecture, and interconnection planning.',
+      desc: 'Be part of the engineering side of renewable energy projects.',
     },
     {
-      title: 'Operations and maintenance',
+      title: 'Operations & Maintenance',
       icon: Wrench,
-      desc: 'Preventive maintenance, field testing, equipment servicing, and plant uptime optimization.',
+      desc: 'Contribute to renewable energy operations and maintenance activities.',
     },
     {
-      title: 'Project management',
+      title: 'Project Management',
       icon: Briefcase,
-      desc: 'EPC execution, procurement logistics, contractor coordination, and timeline delivery.',
+      desc: 'Be involved in managing renewable energy projects.',
     },
     {
-      title: 'Energy analytics',
+      title: 'Energy Analytics',
       icon: BarChart3,
-      desc: 'SCADA performance tracking, yield benchmarking, loss diagnostics, and generation modeling.',
+      desc: 'Work with data and analytics in the renewable energy sector.',
+    },
+    {
+      title: 'Other Opportunities',
+      icon: Compass,
+      desc: 'Explore opportunities across other areas of the organisation.',
     },
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#070A0F] text-white">
-      {/* Page Hero */}
-      <PageHero
-        title="Careers at Volga Solar Solutions"
-        highlight="Careers"
-        description="Volga Solar Solutions offers opportunities for professionals who are passionate about renewable energy and engineering innovation. We provide a dynamic work environment with opportunities to work on impactful renewable energy projects."
-        onNavigate={onNavigate}
-      />
+    <div className="flex flex-col min-h-screen bg-white text-neutral-950">
+      {/* 01. Work on What Powers the Future. */}
+      <section className={`${detailSection} bg-stone-50 border-b border-neutral-200 text-neutral-950`}>
+        <Container>
+          <div className="max-w-4xl mx-auto text-center space-y-4">
+            <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
+              Careers at Volga Solar Solutions
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-950">
+              Work on What Powers the Future.
+            </h1>
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
+              Renewable energy is shaping the way the world thinks about power, sustainability and infrastructure. At Volga Solar Solutions, professionals have opportunities to be part of this evolving sector through work across renewable energy projects, engineering and operations.
+            </p>
+          </div>
+        </Container>
+      </section>
 
-      {/* Career Areas (Exact Approved Copy) */}
-      <section className="py-20 lg:py-24 bg-[#070A0F] relative border-b border-neutral-800 overflow-hidden text-white">
-        <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
+      {/* 03. Find Your Place in the Energy Sector. */}
+      <section className={`${detailSection} bg-white relative border-b border-neutral-200 overflow-hidden text-neutral-950`}>
+        <div className={`absolute inset-0 ${blueprint} opacity-30 pointer-events-none`} />
 
         <Container className="relative z-10">
           <SectionHeading
-            badge="Opportunities"
-            title="Career Areas"
-            highlight="Career Areas"
-            subtitle="Explore engineering, management, and technical roles across our renewable energy portfolio."
-            dark
+            badge="Career Areas"
+            title="Find Your Place in the Energy Sector."
+            highlight="Energy Sector."
+            subtitle="Volga Solar Solutions offers opportunities across different areas of renewable energy and engineering."
             align="center"
-            className="mb-14"
+            className="mb-9"
           />
 
-          <motion.div
-            variants={staggerContainer(0.12, 0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"
+          <AnimatedSection as="div" stagger={100} margin="-60px"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
           >
             {careerAreas.map((area, idx) => {
               const Icon = area.icon;
               return (
-                <motion.div
+                <div
                   key={area.title}
-                  variants={fadeUp}
-                  whileHover={{ y: -6 }}
-                  className="p-8 rounded-3xl bg-neutral-900/90 border border-neutral-800 shadow-xl hover:shadow-2xl hover:border-primary/50 transition-all flex flex-col justify-between group"
+                  className={`motion-safe:hover:[translate:0_-6px]
+                    p-8 rounded-3xl bg-white border border-neutral-200 shadow-xl hover:shadow-2xl hover:border-primary/50
+                    transition-all flex flex-col justify-between group
+                  `}
                 >
                   <div>
-                    <div className="w-14 h-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-200">
+                    <div className={`
+                      w-14 h-14 rounded-2xl bg-primary/20 text-primary flex items-center justify-center mb-6 group-hover:bg-primary
+                      group-hover:text-white transition-colors duration-200
+                    `}>
                       <Icon className="w-7 h-7" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-wider block mb-2">
-                      Department 0{idx + 1}
+                    <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider block mb-2">
+                      0{idx + 1}. Career Area
                     </span>
-                    <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-2">
+                    <h3 className="text-xl font-bold text-neutral-950 group-hover:text-primary transition-colors mb-2">
                       {area.title}
                     </h3>
-                    <p className="text-xs text-neutral-300 leading-relaxed">
+                    <p className="text-sm text-neutral-600 leading-relaxed">
                       {area.desc}
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-neutral-800 flex items-center justify-between text-xs font-mono text-primary font-semibold">
-                    <span>Engineering Focus</span>
+                  <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-mono text-primary font-semibold">
+                    <span>Volga Solar Solutions</span>
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
-                </motion.div>
+                </div>
               );
             })}
-          </motion.div>
+          </AnimatedSection>
         </Container>
       </section>
 
-      {/* Resume Submission CTA (Exact Approved Copy) */}
-      <section className="py-24 bg-[#0B0F17] relative text-white">
-        <Container>
-          <div className="max-w-3xl mx-auto text-center rounded-3xl bg-neutral-900/90 text-white border border-neutral-800 p-8 sm:p-14 shadow-2xl space-y-6">
-            <div className="w-16 h-16 rounded-2xl bg-primary/20 text-primary mx-auto flex items-center justify-center border border-primary/30">
-              <Send className="w-8 h-8" />
-            </div>
-
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
-              Talent Recruitment
-            </span>
-
-            <h3 className="text-3xl sm:text-4xl font-extrabold text-white">
-              Join Our Team
-            </h3>
-
-            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl mx-auto font-normal">
-              Interested candidates may submit their resumes through the contact page.
-            </p>
-
-            <div className="pt-4 flex justify-center">
-              <Button
-                variant="primary"
-                size="lg"
-                icon={ArrowRight}
-                onClick={() => onNavigate('contact')}
-                className="shadow-glow-red"
-              >
-                Go to Contact Page
-              </Button>
-            </div>
-          </div>
-        </Container>
+      {/* 04. Explore Open Positions + 05. Your Next Opportunity Could Start Here. */}
+      <section className={`
+        ${pageWidth} ${sectionSpacing} grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-start
+        gap-[clamp(24px,5vw,65px)] [&_h2]:[text-wrap:initial] [&>div>p]:[margin:14px_0] compact:grid-cols-1
+      `} id="apply" aria-labelledby="careers-form-title">
+        <div className="space-y-4">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
+            Explore Open Positions
+          </span>
+          <h2 id="careers-form-title">Your Next Opportunity Could Start Here.</h2>
+          <p>
+            Discover opportunities to become part of Volga Solar Solutions. Even if you don&apos;t find a suitable opening, you can still express your interest in joining Volga Solar Solutions.
+          </p>
+          <p>
+            We welcome applications from professionals who are passionate about renewable energy and engineering innovation.
+          </p>
+        </div>
+        <EnquiryForm career />
       </section>
     </div>
   );

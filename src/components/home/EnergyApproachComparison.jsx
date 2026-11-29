@@ -1,5 +1,5 @@
+import AnimatedSection from '../common/AnimatedSection';
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import Container from '../common/Container';
 import {
   AlertTriangle,
@@ -15,7 +15,7 @@ import {
  * Left: Two simple, clear boxes comparing Traditional Grid vs. Modern Solar Energy.
  * Right: Pure cinematic animation viewport in an ultra-premium frame.
  */
-export default function EnergyApproachComparison({ onNavigate }) {
+export default function EnergyApproachComparison({ onNavigate: _onNavigate } = {}) {
   // Playback state (15.0s loop)
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
@@ -31,10 +31,11 @@ export default function EnergyApproachComparison({ onNavigate }) {
       id: 1,
       range: [0, 6.0],
       jumpTo: 0.1,
-      title: 'Traditional Grid Electricity',
-      desc: '100% utility dependency with rising tariffs, heavy peak demand surcharges, and costly power outages.',
+      title: 'Traditional Grid Dependency',
+      desc: '100% utility dependency with rising tariffs, heavy peak demand surcharges, and unpredictable power outages.',
       icon: AlertTriangle,
       accent: '#E25121',
+      indicatorClass: 'bg-accent',
       accentBg: 'bg-[#E25121]/15 text-[#E25121] border-[#E25121]/30',
       activeBorder: 'border-[#E25121]/90 shadow-[0_0_24px_rgba(226,81,33,0.3)]',
     },
@@ -42,10 +43,11 @@ export default function EnergyApproachComparison({ onNavigate }) {
       id: 2,
       range: [6.0, 15.0],
       jumpTo: 6.2,
-      title: 'Modern Solar + Battery System',
-      desc: 'Generate clean electricity on your factory roof, cutting power bills by up to 50% with battery backup during grid failures.',
+      title: 'Modern Solar Solutions',
+      desc: 'Solar rooftop is an essential for reduced power bills, clean and sustainable energy generation, and long-term energy cost stability.',
       icon: Sun,
       accent: '#19ABCF',
+      indicatorClass: 'bg-secondary',
       accentBg: 'bg-[#19ABCF]/15 text-[#19ABCF] border-[#19ABCF]/30',
       activeBorder: 'border-[#19ABCF]/90 shadow-[0_0_25px_rgba(25,171,207,0.3)]',
     },
@@ -114,7 +116,11 @@ export default function EnergyApproachComparison({ onNavigate }) {
       className="relative py-12 sm:py-16 lg:py-20 bg-[#070A0F] text-white overflow-hidden"
     >
       {/* Background Architectural Blueprint & Ambient Glows */}
-      <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
+      <div className={`
+        absolute inset-0 [background-size:48px_48px]
+        [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]
+        opacity-30 pointer-events-none
+      `} />
       <div className="absolute top-1/4 left-0 w-[550px] h-[550px] bg-[#C0020F]/15 blur-[160px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/4 right-0 w-[550px] h-[550px] bg-[#19ABCF]/12 blur-[170px] pointer-events-none rounded-full" />
 
@@ -127,29 +133,21 @@ export default function EnergyApproachComparison({ onNavigate }) {
           <div className="lg:col-span-5 xl:col-span-5 space-y-6 text-left">
 
             {/* Main Headline */}
-            <motion.h2
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.05 }}
-              className="text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-extrabold tracking-tight text-white leading-[1.14]"
+            <AnimatedSection as="h2" direction="small" margin="0px"
+              className="motion-safe:data-[visible=true]:[animation-delay:50ms] text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-extrabold tracking-tight text-white leading-[1.14]"
             >
               Traditional Electricity{' '}
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#C0020F] via-[#E25121] to-[#19ABCF]">
                 vs. Modern Solar Energy
               </span>
-            </motion.h2>
+            </AnimatedSection>
 
             {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed"
+            <AnimatedSection as="p" direction="small" margin="0px"
+              className="motion-safe:data-[visible=true]:[animation-delay:100ms] text-sm sm:text-base text-slate-300 font-normal leading-relaxed"
             >
-              Compare the cost and reliability of utility grid dependence versus generating your own on-site solar power.
-            </motion.p>
+              Solar rooftop is not a requirement but an essential. Compare traditional utility grid dependency with reliable on-site solar generation for reduced power bills.
+            </AnimatedSection>
 
             {/* Just Two Simple & Easy to Understand Boxes */}
             <div className="space-y-4 pt-1">
@@ -191,8 +189,7 @@ export default function EnergyApproachComparison({ onNavigate }) {
                     {/* Active Glow Accent Line */}
                     {isActive && (
                       <div
-                        className="absolute left-0 top-3 bottom-3 w-1.5 rounded-r-full"
-                        style={{ backgroundColor: app.accent }}
+                        className={`absolute left-0 top-3 bottom-3 w-1.5 rounded-r-full ${app.indicatorClass}`}
                       />
                     )}
                   </div>
@@ -208,12 +205,18 @@ export default function EnergyApproachComparison({ onNavigate }) {
           <div className="lg:col-span-7 xl:col-span-7">
             <div className="relative group">
               {/* Luxury Ambient Glow Behind Animation Box */}
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-[#C0020F]/20 via-[#E25121]/20 to-[#19ABCF]/20 rounded-2xl lg:rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              <div className={`
+                absolute -inset-1.5 bg-gradient-to-r from-[#C0020F]/20 via-[#E25121]/20 to-[#19ABCF]/20 rounded-2xl
+                lg:rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none
+              `} />
 
               {/* Ultra-Clean Cinematic Viewport Container */}
               <div
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="relative rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 bg-[#0B0F17] shadow-[0_20px_60px_rgba(0,0,0,0.8)] cursor-pointer select-none"
+                className={`
+                  relative rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 bg-[#0B0F17]
+                  shadow-[0_20px_60px_rgba(0,0,0,0.8)] cursor-pointer select-none
+                `}
                 title={isPlaying ? 'Click animation to Pause' : 'Click animation to Play'}
               >
                 {/* 16:9 Aspect Ratio SVG Stage */}

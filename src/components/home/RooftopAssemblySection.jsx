@@ -1,5 +1,5 @@
+import AnimatedSection from '../common/AnimatedSection';
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import Container from '../common/Container';
 import {
   Sparkles,
@@ -20,7 +20,7 @@ import {
  * 3. Monocrystalline PV Panels Population (6–9s)
  * 4. Interconnection & Live Clean Generation (9–12s)
  */
-export default function RooftopAssemblySection({ onNavigate }) {
+export default function RooftopAssemblySection({ onNavigate: _onNavigate } = {}) {
   const [currentTime, setCurrentTime] = useState(0); // 0 to 12s
   const [isPlaying, setIsPlaying] = useState(true);
   const animFrameRef = useRef(null);
@@ -30,51 +30,55 @@ export default function RooftopAssemblySection({ onNavigate }) {
   const steps = [
     {
       id: 1,
-      name: 'Structural LiDAR Scan',
+      name: 'Site Assessment & Feasibility',
       time: 0.5,
       range: [0, 3.0],
-      title: 'Structural Scan & Load Assessment',
-      desc: '3D LiDAR scan verifies roof load capacity, wind-load resistance, and purlin structural integrity.',
+      title: 'Site Assessment & Feasibility Analysis',
+      desc: 'Comprehensive site assessment and engineering analysis to evaluate roof load capacity and structural feasibility.',
       icon: Sparkles,
       accentBg: 'bg-[#19ABCF]/15 text-[#19ABCF]',
       activeBorder: 'border-[#19ABCF]/90 shadow-[0_0_20px_rgba(25,171,207,0.3)]',
       indicator: '#19ABCF',
+      indicatorClass: 'bg-secondary',
     },
     {
       id: 2,
-      name: 'Precision Rail Mounting',
+      name: 'Solar System Design',
       time: 3.5,
       range: [3.0, 6.0],
-      title: 'Corrosion-Resistant Racking',
-      desc: 'Marine-grade aluminum mounting tracks locked securely to the facility roof with zero leakage risk.',
+      title: 'Solar System Design & Engineering',
+      desc: 'Custom solar system design and precision mounting structures engineered for safety, durability, and maximum generation.',
       icon: Layers,
       accentBg: 'bg-[#E25121]/15 text-[#E25121]',
       activeBorder: 'border-[#E25121]/90 shadow-[0_0_20px_rgba(226,81,33,0.3)]',
       indicator: '#E25121',
+      indicatorClass: 'bg-accent',
     },
     {
       id: 3,
-      name: 'PV Assembly Population',
+      name: 'Procurement & Installation',
       time: 6.5,
       range: [6.0, 9.0],
-      title: 'Monocrystalline PV Deployment',
-      desc: 'High-density tier-1 solar modules locked into high-efficiency arrays calibrated for optimal irradiance.',
+      title: 'Procurement & Quality Installation',
+      desc: 'Procurement of high-quality equipment and Tier-1 solar modules with seamless, precision installation and commissioning.',
       icon: Sun,
       accentBg: 'bg-[#C0020F]/15 text-[#C0020F]',
       activeBorder: 'border-[#C0020F]/90 shadow-[0_0_22px_rgba(192,2,15,0.3)]',
       indicator: '#C0020F',
+      indicatorClass: 'bg-primary',
     },
     {
       id: 4,
-      name: 'Live Generation & Dispatch',
+      name: 'Grid Connectivity & Approvals',
       time: 9.5,
       range: [9.0, 12.0],
-      title: 'DC-to-AC Live Generation',
-      desc: 'Smart MPPT inverters convert direct current into clean electricity immediately powering factory load.',
+      title: 'Grid Connectivity & Approvals',
+      desc: 'End-to-end grid connectivity and statutory approvals ensuring reliable, compliant, and sustainable clean energy generation.',
       icon: Zap,
       accentBg: 'bg-[#19ABCF]/15 text-[#19ABCF]',
       activeBorder: 'border-[#19ABCF]/90 shadow-[0_0_20px_rgba(25,171,207,0.3)]',
       indicator: '#19ABCF',
+      indicatorClass: 'bg-secondary',
     },
   ];
 
@@ -121,7 +125,11 @@ export default function RooftopAssemblySection({ onNavigate }) {
       className="relative py-12 sm:py-16 lg:py-20 bg-[#070A0F] text-white overflow-hidden"
     >
       {/* Background Architectural Blueprint & Ambient Glows */}
-      <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
+      <div className={`
+        absolute inset-0 [background-size:48px_48px]
+        [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]
+        opacity-30 pointer-events-none
+      `} />
       <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-[#C0020F]/15 blur-[150px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#19ABCF]/12 blur-[160px] pointer-events-none rounded-full" />
 
@@ -135,12 +143,18 @@ export default function RooftopAssemblySection({ onNavigate }) {
           <div className="lg:col-span-7 xl:col-span-7 order-2 lg:order-1">
             <div className="relative group">
               {/* Luxury Ambient Glow Behind Animation Box */}
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-[#C0020F]/20 via-[#E25121]/20 to-[#19ABCF]/20 rounded-2xl lg:rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+              <div className={`
+                absolute -inset-1.5 bg-gradient-to-r from-[#C0020F]/20 via-[#E25121]/20 to-[#19ABCF]/20 rounded-2xl
+                lg:rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none
+              `} />
 
               {/* Viewport Frame */}
               <div
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="relative rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 bg-[#0B0F17] shadow-[0_20px_60px_rgba(0,0,0,0.8)] cursor-pointer select-none"
+                className={`
+                  relative rounded-2xl lg:rounded-3xl overflow-hidden border border-white/10 bg-[#0B0F17]
+                  shadow-[0_20px_60px_rgba(0,0,0,0.8)] cursor-pointer select-none
+                `}
                 title={isPlaying ? 'Click animation to Pause' : 'Click animation to Play'}
               >
                 {/* 16:9 Aspect Ratio SVG Canvas Stage */}
@@ -361,29 +375,21 @@ export default function RooftopAssemblySection({ onNavigate }) {
           <div className="lg:col-span-5 xl:col-span-5 space-y-6 text-left order-1 lg:order-2">
 
             {/* Main Headline */}
-            <motion.h2
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.05 }}
-              className="text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-extrabold tracking-tight text-white leading-[1.14]"
+            <AnimatedSection as="h2" direction="small" margin="0px"
+              className="motion-safe:data-[visible=true]:[animation-delay:50ms] text-2xl sm:text-3xl lg:text-4xl xl:text-[40px] font-extrabold tracking-tight text-white leading-[1.14]"
             >
-              Turnkey Solar Panels{' '}
+              Rooftop Solar Solutions{' '}
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#C0020F] via-[#E25121] to-[#19ABCF]">
-                Assemble on Your Facility
+                End-to-End EPC Execution
               </span>
-            </motion.h2>
+            </AnimatedSection>
 
             {/* Subtitle */}
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="text-sm sm:text-base text-slate-300 font-normal leading-relaxed"
+            <AnimatedSection as="p" direction="small" margin="0px"
+              className="motion-safe:data-[visible=true]:[animation-delay:100ms] text-sm sm:text-base text-slate-300 font-normal leading-relaxed"
             >
-              Precision 3D structural analysis, non-penetrating aluminum racking, and rapid commissioning engineered for commercial rooftops with zero operational downtime.
-            </motion.p>
+              We deliver end-to-end EPC solutions ensuring high-quality engineering and efficient project execution, designing and installing rooftop solar systems with long-term energy savings.
+            </AnimatedSection>
 
             {/* Interactive Synchronized Assembly Stages */}
             <div className="space-y-2.5 pt-1">
@@ -426,8 +432,7 @@ export default function RooftopAssemblySection({ onNavigate }) {
                     {/* Active Glow Accent Line */}
                     {isActive && (
                       <div
-                        className="absolute left-0 top-2 bottom-2 w-1 rounded-r"
-                        style={{ backgroundColor: st.indicator }}
+                        className={`absolute left-0 top-2 bottom-2 w-1 rounded-r ${st.indicatorClass}`}
                       />
                     )}
                   </div>

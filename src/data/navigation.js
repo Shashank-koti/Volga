@@ -1,3 +1,6 @@
+export const quoteFormAnchor = 'request-a-quote';
+export const quoteFormHash = `#/home#${quoteFormAnchor}`;
+
 export const navLinks = [
   { name: 'Home', path: 'home' },
   { name: 'About Us', path: 'about' },

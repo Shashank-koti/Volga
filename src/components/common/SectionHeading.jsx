@@ -1,8 +1,8 @@
+import AnimatedSection from './AnimatedSection';
 import React from 'react';
-import { motion } from 'framer-motion';
-import { fadeUp } from '../../utils/animations';
 
 export default function SectionHeading({
+  as: Heading = 'h2',
   badge,
   badgeIcon: BadgeIcon,
   title,
@@ -40,27 +40,23 @@ export default function SectionHeading({
   };
 
   return (
-    <motion.div
-      variants={fadeUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: '-40px' }}
+    <AnimatedSection as="div" margin="-40px"
       className={`flex flex-col max-w-3xl ${alignments[align]} ${className}`}
     >
 
-      <h2
-        className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white"
+      <Heading
+        className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-neutral-950"
       >
         {renderTitle()}
-      </h2>
+      </Heading>
 
       {subtitle && (
         <p
-          className="mt-4 text-base sm:text-lg leading-relaxed text-neutral-300 font-normal"
+          className="mt-4 text-base sm:text-lg leading-relaxed text-neutral-600 font-normal"
         >
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </AnimatedSection>
   );
 }

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import Container from '../common/Container';
 import {
   Sun,
@@ -8,7 +7,6 @@ import {
   BadgePercent,
   Building2,
   ArrowRight,
-  Layers,
 } from 'lucide-react';
 
 /**
@@ -33,55 +31,62 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
   const pillars = [
     {
       id: 'solar',
-      name: 'Solar Generation',
-      short: 'Solar',
-      tag: 'POWER SOURCE',
+      name: 'Solar Asset Management',
+      short: 'Asset Mgmt',
+      tag: 'PERFORMANCE',
       icon: Sun,
       color: '#E25121',
+      indicatorClass: 'bg-accent',
       accentBg: 'bg-[#E25121]/15 text-[#E25121]',
       borderActive: 'border-[#E25121]/90 shadow-[0_0_24px_rgba(226,81,33,0.3)]',
       x: 220,
       y: 160,
-      summary: 'Volga designs and installs high-yield commercial rooftop solar arrays tailored to your factory load.',
-      page: 'rooftop-capex',
+      summary: 'We help businesses and asset owners maximise renewable energy performance through engineering expertise, operational excellence, and performance-driven management.',
+      page: 'asset-management',
     },
     {
       id: 'bess',
-      name: 'Battery Storage',
+      name: 'Battery Energy Storage',
       short: 'BESS',
+      tag: 'ENERGY STORAGE',
       icon: BatteryCharging,
       color: '#19ABCF',
+      indicatorClass: 'bg-secondary',
       accentBg: 'bg-[#19ABCF]/15 text-[#19ABCF]',
       borderActive: 'border-[#19ABCF]/90 shadow-[0_0_24px_rgba(25,171,207,0.3)]',
       x: 220,
       y: 440,
-      summary: 'Volga integrates industrial batteries to store midday solar surplus and power your plant during expensive peak hours.',
+      summary: 'Energy storage solutions supporting renewable integration, peak load management, backup power, and modern grid reliability.',
       page: 'bess',
     },
     {
       id: 'capex',
-      name: 'CAPEX Model',
+      name: 'Rooftop Solar – CAPEX',
       short: 'CAPEX',
+      tag: 'ASSET OWNERSHIP',
       icon: Coins,
       color: '#C0020F',
+      indicatorClass: 'bg-primary',
       accentBg: 'bg-[#C0020F]/15 text-[#C0020F]',
       borderActive: 'border-[#C0020F]/90 shadow-[0_0_24px_rgba(192,2,15,0.3)]',
       x: 980,
       y: 160,
-      summary: 'You own the solar asset on your balance sheet, gaining 40% tax depreciation write-offs and long-term free energy.',
+      summary: 'End-to-end EPC services for commercial and industrial rooftop solar installations where customer owns the asset and benefits from long-term energy savings.',
       page: 'rooftop-capex',
     },
     {
       id: 'opex',
-      name: 'OPEX / RESCO',
+      name: 'Rooftop Solar – OPEX',
       short: 'OPEX',
+      tag: 'ZERO INVESTMENT',
       icon: BadgePercent,
       color: '#19ABCF',
+      indicatorClass: 'bg-secondary',
       accentBg: 'bg-[#19ABCF]/15 text-[#19ABCF]',
       borderActive: 'border-[#19ABCF]/90 shadow-[0_0_24px_rgba(25,171,207,0.3)]',
       x: 980,
       y: 440,
-      summary: 'Volga funds, builds, and maintains the entire plant at ₹0 capital cost. You simply buy clean power at a steep discount.',
+      summary: 'Zero-investment solar power solutions enabling businesses to adopt renewable energy with predictable electricity costs and zero maintenance responsibility.',
       page: 'rooftop-opex',
     },
   ];
@@ -94,7 +99,11 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
       className="relative py-12 sm:py-16 lg:py-20 bg-[#070A0F] text-white overflow-hidden"
     >
       {/* Background Architectural Blueprint & Ambient Lighting */}
-      <div className="absolute inset-0 bg-blueprint-dark opacity-35 pointer-events-none" />
+      <div className={`
+        absolute inset-0 [background-size:48px_48px]
+        [background-image:linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)]
+        opacity-35 pointer-events-none
+      `} />
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#C0020F]/15 blur-[180px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-[#19ABCF]/12 blur-[160px] pointer-events-none rounded-full" />
 
@@ -105,14 +114,14 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
         {/* ============================================================== */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-3">
-            Solar, Storage &amp; Financing{' '}
+            Integrated Renewable{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#C0020F] via-[#E25121] to-[#19ABCF]">
-              Connected Together
+              Energy Services
             </span>
           </h2>
 
           <p className="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-            Everything your facility needs—high-yield solar generation, battery storage, and flexible financing—converges seamlessly around your enterprise.
+            Volga Solar Solutions provides integrated renewable energy services across the lifecycle of solar power assets, enhancing plant performance, operational reliability, and long-term asset value.
           </p>
         </div>
 
@@ -121,7 +130,10 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
         {/* ============================================================== */}
         <div className="relative max-w-4xl mx-auto mb-10 sm:mb-12">
           {/* Ambient Glow behind canvas */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-[#C0020F]/20 via-[#E25121]/20 to-[#19ABCF]/20 rounded-2xl blur-lg opacity-60 pointer-events-none" />
+          <div className={`
+            absolute -inset-1 bg-gradient-to-r from-[#C0020F]/20 via-[#E25121]/20 to-[#19ABCF]/20 rounded-2xl blur-lg
+            opacity-60 pointer-events-none
+          `} />
 
           {/* Main Viewport */}
           <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-[#0B0F17] shadow-[0_15px_40px_rgba(0,0,0,0.8)] select-none">
@@ -248,7 +260,7 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
                         fontFamily="monospace"
                         letterSpacing="0.04em"
                       >
-                        {p.name.toUpperCase()}
+                        {p.short ? p.short.toUpperCase() : p.name.toUpperCase()}
                       </text>
                     </g>
                   );
@@ -302,9 +314,11 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${p.accentBg}`}>
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-mono uppercase font-bold text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">
-                      {p.tag}
-                    </span>
+                    {p.tag && (
+                      <span className="text-[10px] font-mono uppercase font-bold text-slate-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                        {p.tag}
+                      </span>
+                    )}
                   </div>
 
                   {/* Title */}
@@ -336,8 +350,7 @@ export default function ConnectedEcosystemSection({ onNavigate }) {
                 {/* Active Indicator Bar */}
                 {isSelected && (
                   <div
-                    className="absolute left-0 top-3 bottom-3 w-1.5 rounded-r-full"
-                    style={{ backgroundColor: p.color }}
+                    className={`absolute left-0 top-3 bottom-3 w-1.5 rounded-r-full ${p.indicatorClass}`}
                   />
                 )}
               </div>

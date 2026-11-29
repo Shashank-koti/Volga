@@ -1,7 +1,22 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+const tailwindEntry = 'virtual:volga-tailwind.css'
+const resolvedTailwindEntry = '\0volga-tailwind.css'
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      name: 'volga-tailwind-entry',
+      resolveId(id) {
+        if (id === tailwindEntry) return resolvedTailwindEntry
+      },
+      load(id) {
+        if (id === resolvedTailwindEntry) {
+          return '@tailwind base;\n@tailwind components;\n@tailwind utilities;'
+        }
+      },
+    },
+  ],
 })

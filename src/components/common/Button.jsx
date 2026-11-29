@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 export default function Button({
   children,
@@ -57,16 +56,14 @@ export default function Button({
   }
 
   return (
-    <motion.button
+    <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={combinedClass}
-      whileHover={{ y: -2 }}
-      whileTap={{ y: 0, scale: 0.98 }}
+      className={combinedClass + " motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[.98]"}
       {...props}
     >
       {content}
-    </motion.button>
+    </button>
   );
 }

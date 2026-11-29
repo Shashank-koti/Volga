@@ -17,9 +17,9 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="p-8 my-6 mx-auto max-w-xl rounded-xl bg-red-950/40 border border-red-500/40 text-white text-center">
-          <h3 className="text-lg font-bold text-red-400 mb-2">Section Failed to Render</h3>
-          <p className="text-xs font-mono text-slate-300 mb-4 bg-black/50 p-3 rounded">
+        <div className="p-8 my-6 mx-auto max-w-xl rounded-xl bg-red-50 border border-red-200 text-center">
+          <h3 className="text-lg font-bold text-primary-dark mb-2">Section Failed to Render</h3>
+          <p className="text-sm text-neutral-700 mb-4 bg-white p-3 rounded">
             {this.state.error?.message || 'Unknown render error'}
           </p>
           <button

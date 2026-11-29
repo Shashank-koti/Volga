@@ -1,245 +1,223 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import Container from '../components/common/Container';
-import PageHero from '../components/common/PageHero';
-import Button from '../components/common/Button';
-import { fadeUp, staggerContainer, fadeLeft, fadeRight } from '../utils/animations';
-import {
-  Activity,
-  Briefcase,
-  Wrench,
-  Cpu,
-  BarChart3,
-  TrendingUp,
-  ShieldCheck,
-  Zap,
-  ArrowRight,
-  CheckCircle2,
-} from 'lucide-react';
+import { pageWidth, sectionSpacing, eyebrow, outlineButton, detailCard } from '../styles/volga';
+import PortfolioMap from '../components/common/PortfolioMap';
+import Approach from '../components/home/Approach';
+import SunlitMedia from '../components/common/SunlitMedia';
+import AnimatedSection from '../components/common/AnimatedSection';
+import { ArrowRight, BarChart3, Building2, ClipboardList, Cog, Factory, HardHat, Landmark, Wrench } from 'lucide-react';
 
-export default function About({ onNavigate }) {
-  const expertiseAreas = [
-    {
-      title: 'Solar asset management',
-      icon: Activity,
-    },
-    {
-      title: 'Project management',
-      icon: Briefcase,
-    },
-    {
-      title: 'Operations',
-      icon: Wrench,
-    },
-    {
-      title: 'Engineering',
-      icon: Cpu,
-    },
-    {
-      title: 'Performance analytics',
-      icon: BarChart3,
-    },
-  ];
+const ecosystemAreas = [
+  {
+    title: 'Solar Asset Management',
+    description: 'Maximising renewable energy asset performance.',
+    image: '/images/solar-farm-aerial.jpg',
+    links: [{ label: 'Explore Asset Management', href: '#/asset-management' }],
+    primaryHref: '#/asset-management',
+  },
+  {
+    title: 'Rooftop Solar',
+    description: 'Solar solutions through CAPEX and OPEX models.',
+    image: '/images/rooftop-capex.jpg',
+    links: [
+      { label: 'Rooftop CAPEX', href: '#/rooftop-capex' },
+      { label: 'Rooftop OPEX', href: '#/rooftop-opex' },
+    ],
+    primaryHref: '#/rooftop-capex',
+  },
+  {
+    title: 'Battery Energy Storage',
+    description: 'Design, integration and management of BESS solutions.',
+    image: '/images/bess-storage-system.jpg',
+    links: [{ label: 'Explore BESS', href: '#/bess' }],
+    primaryHref: '#/bess',
+  },
+];
 
-  const focusPoints = [
-    {
-      title: 'Plant Performance',
-      desc: 'Delivering solutions that enhance plant performance and generation efficiency.',
-      icon: TrendingUp,
-      color: '#C0020F',
-    },
-    {
-      title: 'Operational Reliability',
-      desc: 'Structured engineering and maintenance ensuring dependable operational reliability.',
-      icon: ShieldCheck,
-      color: '#19ABCF',
-    },
-    {
-      title: 'Long Term Asset Value',
-      desc: 'Protecting and maximizing the capital and functional value of solar assets across their lifecycle.',
-      icon: Zap,
-      color: '#E25121',
-    },
-  ];
+const expertiseAreas = [
+  { number: '01', title: 'Engineering', description: 'Technical expertise supporting renewable energy solutions.', icon: Wrench },
+  { number: '02', title: 'Project Management', description: 'Expertise in managing renewable energy projects.', icon: ClipboardList },
+  { number: '03', title: 'Operations', description: 'Operational expertise focused on plant performance and reliability.', icon: Cog },
+  { number: '04', title: 'AI-Driven Analytics', description: 'Advanced analytics supporting performance-driven management.', icon: BarChart3 },
+];
 
+const stakeholders = [
+  { title: 'Asset Owners', icon: Building2 },
+  { title: 'Lenders', icon: Landmark },
+  { title: 'EPC Companies', icon: HardHat },
+  { title: 'Industries', icon: Factory },
+];
+
+export default function About() {
   return (
-    <div className="flex flex-col min-h-screen bg-[#070A0F] text-white">
-      {/* Page Hero */}
-      <PageHero
-        title="About Us"
-        highlight="About"
-        description="Volga Solar Solutions provides integrated renewable energy services across the lifecycle of solar power assets."
-        onNavigate={onNavigate}
-      />
-
-      {/* Main Narrative Section */}
-      <section className="py-24 bg-[#070A0F] relative overflow-hidden border-b border-neutral-800">
-        <div className="absolute inset-0 bg-blueprint-dark opacity-30 pointer-events-none" />
-
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            {/* Left Content (6 cols) */}
-            <motion.div
-              variants={fadeLeft}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              className="lg:col-span-6 space-y-6"
-            >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/15 text-primary border border-primary/30 font-mono">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>About Volga Solar Solutions</span>
-              </div>
-
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                Integrated Renewable Energy Services
-              </h2>
-
-              <p className="text-base sm:text-lg text-white leading-relaxed font-semibold">
-                Volga Solar Solutions provides integrated renewable energy services across the lifecycle of solar power assets.
-              </p>
-
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-                Our team combines deep expertise in solar asset management, project management, operations, engineering, and performance analytics, enabling us to support asset owners and businesses in achieving reliable and efficient clean energy generation.
-              </p>
-
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-                We focus on delivering solutions that enhance plant performance, operational reliability, and long term asset value.
-              </p>
-
-              {/* Team Expertise Areas */}
-              <div className="pt-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-neutral-400 block mb-3">
-                  Our Team Expertise
-                </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {expertiseAreas.map((item, idx) => {
-                    const Icon = item.icon;
-                    return (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-3 p-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-sm font-semibold text-white hover:border-primary/50 transition-colors"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center shrink-0">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <span>{item.title}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right Image (6 cols) */}
-            <motion.div
-              variants={fadeRight}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              className="lg:col-span-6"
-            >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 group">
-                <img
-                  src="/images/solar-asset-inspection.jpg"
-                  alt="Volga Solar Solutions Field Engineers"
-                  className="w-full h-[480px] sm:h-[540px] object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-70 pointer-events-none" />
-
-                {/* Overlay Badge */}
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-neutral-900/95 backdrop-blur-md border border-neutral-700 text-white flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center font-bold">
-                      <Activity className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-mono uppercase text-neutral-400">Engineering Oversight</div>
-                      <div className="text-sm font-bold text-white">Full Lifecycle Support</div>
-                    </div>
-                  </div>
-                  <span className="text-xs font-mono text-primary font-bold">Reliable Yield</span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </Container>
+    <>
+      {/* 01. Energy Is the Asset. Performance Is the Purpose. */}
+      <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="purpose-title">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-[clamp(26px,5vw,68px)] compact:grid-cols-1">
+          <AnimatedSection as="div" direction="left" margin="-40px" className="space-y-4">
+            <p className={eyebrow}>About Us</p>
+            <h2 id="purpose-title">Energy Is the Asset. <span className="text-primary">Performance Is the Purpose.</span></h2>
+            <p>
+              Volga Solar Solutions is a renewable energy services company specialising in solar asset management,
+              rooftop solar solutions, and battery energy storage systems (BESS).
+            </p>
+            <p>
+              We deliver innovative, sustainable and integrated renewable energy solutions tailored to the needs of
+              businesses and industries.
+            </p>
+            <p>
+              Our focus goes beyond energy generation. We work towards enhancing plant performance, operational
+              reliability and the long-term value of renewable energy assets.
+            </p>
+          </AnimatedSection>
+          <SunlitMedia className="aspect-[1.55] rounded-[7px]">
+            <img src="/images/about-preview.jpg" alt="Volga Solar Solutions solar infrastructure" loading="lazy" />
+          </SunlitMedia>
+        </div>
       </section>
 
-      {/* Focus Pillars Section (Exact Approved Copy) */}
-      <section className="py-24 bg-[#0B0F17] relative border-t border-neutral-800 text-white">
-        <Container>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block mb-2">
-              Strategic Commitment
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
-              Our Strategic Focus
+      {/* 03. Three Areas. One Integrated Energy Ecosystem. */}
+      <section className="bg-surface [border-block:1px_solid_var(--brand-line)] py-[clamp(42px,5.5vw,74px)]" aria-labelledby="ecosystem-title">
+        <div className={pageWidth}>
+          <div className="mb-8 max-w-[66ch]">
+            <p className={eyebrow}>Volga Solar Solutions</p>
+            <h2 id="ecosystem-title" className="text-[length:var(--section-title-size)] font-extrabold tracking-[-.03em] text-heading">
+              Three Areas. One Integrated <span>Energy Ecosystem.</span>
             </h2>
-            <p className="mt-3 text-base text-neutral-300 leading-relaxed">
-              We focus on delivering solutions that enhance plant performance, operational reliability, and long term asset value.
+            <p className="mt-3 text-copy leading-[1.72]">
+              Our solutions focus on three key areas of the renewable energy sector, bringing together asset management,
+              rooftop solar and battery energy storage.
             </p>
           </div>
-
-          <motion.div
-            variants={staggerContainer(0.12, 0.1)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: '-60px' }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"
-          >
-            {focusPoints.map((point, idx) => {
-              const Icon = point.icon;
-              return (
-                <motion.div
-                  key={idx}
-                  variants={fadeUp}
-                  whileHover={{ y: -6 }}
-                  className="p-8 rounded-3xl bg-neutral-900/90 border border-neutral-800 shadow-xl hover:shadow-2xl hover:border-primary/50 transition-all flex flex-col justify-between group"
-                >
+          <AnimatedSection as="div" stagger={100} margin="-40px" className="grid grid-cols-3 gap-[clamp(14px,2vw,24px)] compact:grid-cols-1">
+            {ecosystemAreas.map(({ title, description, image, links, primaryHref }) => (
+              <div
+                key={title}
+                className="group flex flex-col overflow-hidden rounded-xl border border-[var(--brand-line)] bg-white shadow-[0_6px_20px_#2d16160a] transition-all duration-300 hover:-translate-y-1 hover:border-primary/60"
+              >
+                <a href={primaryHref} className="block aspect-[1.45] overflow-hidden bg-surface">
+                  <img
+                    src={image}
+                    alt={title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </a>
+                <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-105"
-                      style={{
-                        backgroundColor: `${point.color}20`,
-                        color: point.color,
-                        border: `1px solid ${point.color}40`,
-                      }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-mono font-bold text-neutral-400 uppercase tracking-widest block mb-2">
-                      Priority 0{idx + 1}
-                    </span>
-                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
-                      {point.title}
+                    <h3 className="text-lg font-extrabold text-heading">
+                      <a href={primaryHref} className="hover:text-primary transition-colors">
+                        {title}
+                      </a>
                     </h3>
-                    <p className="text-sm text-neutral-300 leading-relaxed">
-                      {point.desc}
-                    </p>
+                    <p className="mt-2 text-sm text-copy leading-relaxed">{description}</p>
                   </div>
-
-                  <div className="mt-8 pt-4 border-t border-neutral-800 flex items-center justify-between text-xs font-mono font-bold text-primary">
-                    <span>Key Priority 0{idx + 1}</span>
-                    <CheckCircle2 className="w-4 h-4" />
+                  <div className="mt-4 flex flex-wrap gap-3 border-t border-[var(--brand-line)] pt-3">
+                    {links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className="inline-flex items-center gap-1 text-xs font-bold text-primary-deep hover:text-primary transition-colors"
+                      >
+                        {link.label} <ArrowRight size={13} aria-hidden="true" />
+                      </a>
+                    ))}
                   </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-
-          <div className="mt-16 text-center">
-            <Button
-              variant="primary"
-              size="lg"
-              icon={ArrowRight}
-              onClick={() => onNavigate('contact')}
-            >
-              Contact Volga Solar Solutions
-            </Button>
-          </div>
-        </Container>
+                </div>
+              </div>
+            ))}
+          </AnimatedSection>
+        </div>
       </section>
-    </div>
+
+      {/* 04. The Expertise Behind Our Energy Solutions. */}
+      <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="expertise-title">
+        <div className="mb-8 max-w-[66ch]">
+          <p className={eyebrow}>Our Capabilities</p>
+          <h2 id="expertise-title">The Expertise Behind <span>Our Energy Solutions.</span></h2>
+          <p className="mt-3">
+            Our team combines expertise in project management, engineering and operations with advanced AI-driven
+            analytics. Together, these capabilities support informed decision-making, operational oversight and
+            performance-driven management across renewable energy assets.
+          </p>
+        </div>
+        <AnimatedSection as="div" stagger={100} margin="-40px" className="grid grid-cols-4 gap-5 portfolio-tablet:grid-cols-2 portfolio-phone:grid-cols-1">
+          {expertiseAreas.map(({ number, title, description, icon: Icon }) => (
+            <div key={number} className={`${detailCard} flex flex-col justify-between`}>
+              <div>
+                <div className="mb-4 flex items-center gap-2">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/15 text-primary">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <h3 className="text-lg font-extrabold text-heading">{title}</h3>
+                </div>
+
+                <p className="mt-2 text-sm text-copy leading-relaxed">{description}</p>
+              </div>
+            </div>
+          ))}
+        </AnimatedSection>
+      </section>
+
+      {/* 05. Renewable Energy Is a Shared Responsibility. */}
+      <section className="bg-surface [border-block:1px_solid_var(--brand-line)] py-[clamp(42px,5.5vw,74px)]" aria-labelledby="shared-title">
+        <div className={pageWidth}>
+          <div className="mb-8 max-w-[64ch]">
+            <p className={eyebrow}>Stakeholder Ecosystem</p>
+            <h2 id="shared-title" className="text-[length:var(--section-title-size)] font-extrabold tracking-[-.03em] text-heading">
+              Renewable Energy Is a <span>Shared Responsibility.</span>
+            </h2>
+            <p className="mt-3 text-copy leading-[1.72]">
+              Volga Solar Solutions works with stakeholders across the renewable energy ecosystem, supporting their
+              pursuit of reliable, efficient and sustainable clean energy solutions.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[var(--brand-line)] bg-white p-[clamp(20px,3.5vw,38px)] shadow-[0_8px_28px_#2d16160a]">
+            <div className="mb-6 flex flex-col items-center text-center">
+              <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-primary text-center shadow-[0_8px_24px_rgba(192,2,15,0.22)]">
+                <span className="text-sm font-black tracking-wide text-white">VOLGA</span>
+                <span className="text-[9px] font-bold uppercase tracking-wider text-white/90">Solar Solutions</span>
+              </div>
+              <p className="mt-3 text-sm font-semibold text-copy">Connected through renewable energy</p>
+            </div>
+            <AnimatedSection as="div" stagger={90} margin="-40px" className="grid grid-cols-2 gap-4 compact:grid-cols-1">
+              {stakeholders.map(({ title, icon: Icon }) => (
+                <div
+                  key={title}
+                  className="flex flex-col items-center justify-center gap-2 rounded-xl border border-[var(--brand-line)] bg-surface px-5 py-6 text-center"
+                >
+                  <Icon size={24} className="text-primary" aria-hidden="true" />
+                  <h3 className="text-base font-extrabold text-heading">{title}</h3>
+                </div>
+              ))}
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* 06. Present in 13 States. Growing Across India. */}
+      <section className="bg-white [border-bottom:1px_solid_var(--brand-line)]" aria-labelledby="states-title">
+        <div className={`${pageWidth} ${sectionSpacing} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-[clamp(26px,5vw,68px)] compact:grid-cols-1`}>
+          <div className="space-y-4">
+            <h2 id="states-title">Present in <span>13 States.</span> Growing Across India.</h2>
+            <p>
+              With an established presence across 13 states in India, Volga Solar Solutions is working towards expanding
+              its reach nationwide, bringing integrated and sustainable renewable energy solutions to businesses and
+              industries across the country.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <a className={outlineButton} href="#/projects">Explore Our Projects</a>
+            </div>
+          </div>
+          <PortfolioMap />
+        </div>
+      </section>
+
+      {/* 07. Our Philosophy: Performance at Every Stage. */}
+      <Approach
+        heading="Our Philosophy: Performance at Every Stage."
+        subtitle="We focus on three core principles that guide our approach to renewable energy asset performance."
+        showNumbering
+        showQuoteCta={false}
+      />
+    </>
   );
 }
