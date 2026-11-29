@@ -165,15 +165,15 @@ export const procurementData = {
     'Leasing contracts'
   ],
   categoryGrid: [
-    { number: '01', title: 'Solar Modules', image: '/images/solar-farm-aerial.jpg' },
-    { number: '02', title: 'Inverters', image: '/images/solar-procurement.jpg' },
+    { number: '01', title: 'Solar Modules', image: '/images/proc-solar-modules.jpg' },
+    { number: '02', title: 'Inverters', image: '/images/proc-inverters.jpg' },
     { number: '03', title: 'Mounting Structures', image: '/images/rooftop-assembly.jpg' },
-    { number: '04', title: 'Electrical Equipment', image: '/images/solar-asset-inspection.jpg' },
-    { number: '05', title: 'Battery Storage Systems', image: '/images/bess-storage-system.jpg' },
-    { number: '06', title: 'Balance of System', image: '/images/capex-model.jpg' },
-    { number: '07', title: 'Fencing and Security', image: '/images/bess-facility.jpg' },
-    { number: '08', title: 'Heavy Machinery', image: '/images/solar-engineer.jpg' },
-    { number: '09', title: 'Leasing Contracts', image: '/images/opex-model.jpg' }
+    { number: '04', title: 'Electrical Equipment', image: '/images/proc-electrical.jpg' },
+    { number: '05', title: 'Battery Storage Systems', image: '/images/proc-bess.jpg' },
+    { number: '06', title: 'Balance of System', image: '/images/proc-bos.jpg' },
+    { number: '07', title: 'Fencing and Security', image: '/images/proc-fencing.jpg' },
+    { number: '08', title: 'Heavy Machinery', image: '/images/proc-machinery.jpg' },
+    { number: '09', title: 'Leasing Contracts', image: '/images/proc-leasing.jpg' }
   ],
   vendorPartnerships: {
     title: 'Vendor Partnerships',

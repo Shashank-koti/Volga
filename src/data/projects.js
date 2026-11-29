@@ -26,7 +26,7 @@ export const projectsPageData = {
     ],
   },
   presence: {
-    title: 'Our Presence Across India',
+    title: 'Our Presence Across India.',
     description: 'Volga Solar Solutions operates across multiple areas in India, supporting renewable energy projects across different segments.',
   },
   customers: {

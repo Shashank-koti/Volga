@@ -1,15 +1,16 @@
 import AnimatedSection from '../components/common/AnimatedSection';
-import { detailSection, blueprint, detailCard } from '../styles/volga';
+import { detailSection, blueprint, detailCard, button, outlineButton } from '../styles/volga';
 import React from 'react';
 import Container from '../components/common/Container';
 import SectionHeading from '../components/common/SectionHeading';
-import { rooftopCapexData } from '../data/services';
+import { rooftopCapexData, rooftopCallout } from '../data/services';
 import {
   Zap,
   TrendingDown,
   TrendingUp,
   ShieldCheck,
   Check,
+  ArrowRight,
 } from 'lucide-react';
 
 export default function RooftopCAPEX() {
@@ -33,12 +34,15 @@ export default function RooftopCAPEX() {
                 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider
                 bg-primary/20 text-primary border border-primary/30 font-mono
               `}>
-                Direct Ownership Model
+                {rooftopCapexData.title}
               </span>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
                 Turnkey EPC Solutions
               </h1>
               <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
+                {rooftopCapexData.intro}
+              </p>
+              <p className="text-base text-neutral-600 leading-relaxed font-normal">
                 {rooftopCapexData.subIntro}
               </p>
             </AnimatedSection>
@@ -137,6 +141,37 @@ export default function RooftopCAPEX() {
               );
             })}
           </AnimatedSection>
+        </Container>
+      </section>
+
+      {/* Rooftop Solar Solutions Options */}
+      <section className={`${detailSection} bg-stone-50 text-neutral-950`}>
+        <Container>
+          <div className="max-w-4xl mx-auto rounded-3xl bg-white border border-neutral-200 p-8 sm:p-12 text-center shadow-xl space-y-5">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-primary/15 text-primary">
+              {rooftopCallout.action}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-950">
+              {rooftopCallout.title}
+            </h2>
+            <p className="text-lg font-semibold text-primary">
+              {rooftopCallout.tagline}
+            </p>
+            <p className="text-base text-neutral-600 max-w-2xl mx-auto">
+              {rooftopCallout.instructions}
+            </p>
+            <div className="pt-3 flex flex-wrap justify-center gap-4">
+              {rooftopCallout.options.map((opt) => (
+                <a
+                  key={opt.link}
+                  href={`#/${opt.link}`}
+                  className={opt.link === 'rooftop-capex' ? button : outlineButton}
+                >
+                  {opt.title} <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </Container>
       </section>
     </div>

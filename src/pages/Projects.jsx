@@ -23,21 +23,21 @@ const capabilityDetails = [
   {
     title: 'Utility-Scale Solar Power Plants',
     icon: Sun,
-    image: '/images/solar-farm-aerial.jpg',
+    image: '/images/project-utility-solar.jpg',
     category: 'Utility-Scale Solar',
     highlights: 'Volga Solar Solutions has supported projects in the utility-scale solar power segment.',
   },
   {
     title: 'Commercial & Industrial Rooftop Solar Systems',
     icon: Building2,
-    image: '/images/commercial-rooftop.jpg',
+    image: '/images/project-ci-rooftop.jpg',
     category: 'C&I Rooftop Solar',
     highlights: 'Our portfolio includes commercial and industrial rooftop solar projects.',
   },
   {
     title: 'Transmission Line Projects',
     icon: Cable,
-    image: '/images/solar-engineer.jpg',
+    image: '/images/project-transmission.jpg',
     category: 'Transmission Lines',
     highlights: 'Our experience also includes transmission line projects.',
   },
@@ -50,13 +50,25 @@ export default function Projects({ onNavigate }) {
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-neutral-950">
-      {/* 01. Diverse Projects. One Energy Vision. (Interactive Switcher) */}
+      <section className={`${detailSection} border-b border-neutral-200 bg-white`} aria-labelledby="projects-title">
+        <Container>
+          <div className="max-w-3xl space-y-3">
+            <h1 id="projects-title" className="text-[length:var(--page-title-size)] font-extrabold leading-tight">
+              {projectsPageData.title}
+            </h1>
+            <p className="font-bold text-heading">{projectsPageData.headline}</p>
+            <p>{projectsPageData.intro}</p>
+            <p>{projectsPageData.subIntro}</p>
+          </div>
+        </Container>
+      </section>
+
+      {/* 02. Diverse Projects. One Energy Vision. */}
       <section className={`${detailSection} bg-stone-50 text-neutral-950 relative overflow-hidden border-b border-neutral-200`}>
         <div className={`absolute inset-0 ${blueprint} opacity-30 pointer-events-none`} />
 
         <Container className="relative z-10">
           <SectionHeading
-            as="h1"
             badge="Project Capabilities"
             title={projectsPageData.capabilities.subtitle}
             highlight="One Energy Vision."
@@ -112,20 +124,6 @@ export default function Projects({ onNavigate }) {
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-3 border-t border-neutral-200">
-                  <span className="text-xs font-mono text-neutral-600 uppercase font-semibold block">
-                    Execution Highlights
-                  </span>
-                  <div className="flex items-center gap-2 text-xs text-neutral-600">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                    <span>Rigorous engineering and safety standards</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-neutral-600">
-                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                    <span>Optimized generation and lifecycle support</span>
-                  </div>
-                </div>
-
                 <div className="pt-2">
                   <Button
                     variant="primary"
@@ -142,67 +140,17 @@ export default function Projects({ onNavigate }) {
         </Container>
       </section>
 
-      {/* Project Capabilities Grid (All 3 Items) */}
-      <section className={`${detailSection} bg-white relative border-b border-neutral-200 text-neutral-950`}>
-        <Container>
-          <SectionHeading
-            badge="Experience Areas"
-            title={projectsPageData.capabilities.title}
-            highlight="Capabilities"
-            subtitle={projectsPageData.capabilities.intro}
-            align="center"
-            className="mb-9"
-          />
-
-          <AnimatedSection as="div" stagger={120} margin="-60px"
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto"
-          >
-            {projectsPageData.capabilities.items.map((item, idx) => {
-              const meta = capabilityDetails[idx % capabilityDetails.length];
-              const Icon = meta.icon;
-              return (
-                <div
-                  key={item.title}
-                  className={`motion-safe:hover:[translate:0_-6px]
-                    rounded-3xl bg-white border border-neutral-200 overflow-hidden shadow-xl hover:shadow-2xl
-                    hover:border-primary/50 transition-all flex flex-col group
-                  `}
-                >
-                  <div className="relative h-60 overflow-hidden">
-                    <img
-                      src={meta.image}
-                      alt={item.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                    <div className="absolute top-4 left-4">
-                      <div className={`
-                        w-10 h-10 rounded-xl bg-white backdrop-blur-md text-primary border border-neutral-200 flex items-center
-                        justify-center shadow-sm
-                      `}>
-                        <Icon className="w-5 h-5" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="text-xl font-bold text-primary text-neutral-950 group-hover:transition-colors leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-neutral-600 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </AnimatedSection>
+      <section className={`${detailSection} border-b border-neutral-200 bg-surface`} aria-labelledby="projects-presence-title">
+        <Container className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
+          <div className="max-w-lg">
+            <h2 id="projects-presence-title">{projectsPageData.presence.title}</h2>
+            <p className="mt-3">{projectsPageData.presence.description}</p>
+          </div>
+          <PortfolioMap />
         </Container>
       </section>
 
-      {/* 04. Our Customers (Logos only - no capacity numbers or locations) */}
+      {/* 04. Our Customers */}
       <section className={`${detailSection} bg-white border-b border-neutral-200 text-neutral-950`}>
         <Container>
           <SectionHeading
@@ -239,50 +187,6 @@ export default function Projects({ onNavigate }) {
                     <image href={reference} width="870" height="495" />
                   </svg>
                 </li>
-              );
-            })}
-          </AnimatedSection>
-        </Container>
-      </section>
-
-      {/* Project Focus Section */}
-      <section className={`${detailSection} bg-stone-50 text-neutral-950`}>
-        <Container>
-          <SectionHeading
-            badge="Engineering Standards"
-            title={projectsPageData.focus.title}
-            highlight="Focus"
-            subtitle={projectsPageData.focus.intro}
-            align="center"
-            className="mb-9"
-          />
-
-          <AnimatedSection as="div" stagger={120} margin="-60px"
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto"
-          >
-            {projectsPageData.focus.items.map((item, idx) => {
-              const Icon = focusIcons[idx % focusIcons.length];
-              return (
-                <div
-                  key={item}
-                  className={`
-                    p-8 rounded-3xl bg-white border border-neutral-200 text-center shadow-xl hover:shadow-2xl
-                    hover:border-primary/50 transition-all group
-                  `}
-                >
-                  <div className={`
-                    w-14 h-14 rounded-2xl bg-primary/20 text-primary mx-auto flex items-center justify-center mb-6
-                    group-hover:bg-primary group-hover:text-white transition-colors duration-200
-                  `}>
-                    <Icon className="w-7 h-7" />
-                  </div>
-                  <span className="text-xs font-mono font-bold text-neutral-600 uppercase tracking-widest block mb-2">
-                    Priority 0{idx + 1}
-                  </span>
-                  <h4 className="text-xl font-bold text-neutral-950 group-hover:text-primary transition-colors">
-                    {item}
-                  </h4>
-                </div>
               );
             })}
           </AnimatedSection>

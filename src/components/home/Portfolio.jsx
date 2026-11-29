@@ -15,7 +15,6 @@ export default function Portfolio() {
         <div className={sectionBar}>
           <div>
             <h2 id="portfolio-title">Our Portfolio</h2>
-            <p>Selected solar projects and clients across India.</p>
           </div>
           <a href="#/projects" className={outlineButton}>Explore Our Projects</a>
         </div>

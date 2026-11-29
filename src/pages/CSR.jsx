@@ -4,25 +4,25 @@ import { contactInfo } from '../data/navigation';
 import React, { useState } from 'react';
 import Container from '../components/common/Container';
 import SectionHeading from '../components/common/SectionHeading';
-import { Leaf, Sun, Users, GraduationCap, Heart, CheckCircle2, ArrowRight, Quote } from 'lucide-react';
+import { Leaf, Sun, Users, GraduationCap, ArrowRight, Quote } from 'lucide-react';
 
 const contributions = [
   {
     pillar: 'Nature',
     title: 'Environmental Stewardship',
-    image: '/images/csr-nature.jpg',
+    image: '/images/solar-water-ecology.jpg',
     description: 'We have planted over 5,000 trees till date, and by 2025 we aim to plant and take care of over 100,000 trees.',
   },
   {
     pillar: 'People',
     title: 'Empowering Young Lives',
-    image: '/images/csr-people.jpg',
+    image: '/images/women-solar-engineers.jpg',
     description: 'We are supporting the kids at the Desire Society to ensure that we instill life values in them.',
   },
   {
     pillar: 'Animals',
     title: 'Care for Living Beings',
-    image: '/images/csr-animals.jpg',
+    image: '/images/csr-goshala-care.jpg',
     description: "We are sponsoring towards the wellbeing of cows at the 'Iskcon' goshala.",
   },
 ];
@@ -32,25 +32,21 @@ const focusAreas = [
     title: 'Environmental Sustainability',
     description: 'Supporting environmental responsibility and a greener future.',
     icon: Leaf,
-    image: '/images/solar-water-ecology.jpg',
   },
   {
     title: 'Renewable Energy Awareness',
     description: 'Encouraging awareness about renewable energy and sustainable practices.',
     icon: Sun,
-    image: '/images/about-preview.jpg',
   },
   {
     title: 'Community Development',
     description: 'Supporting initiatives that contribute positively to society.',
     icon: Users,
-    image: '/images/csr-community.jpg',
   },
   {
     title: 'Educational Support',
     description: 'Supporting educational initiatives and opportunities.',
     icon: GraduationCap,
-    image: '/images/women-solar-engineers.jpg',
   },
 ];
 
@@ -76,66 +72,60 @@ export default function CSR({ onNavigate }) {
   return (
     <div className="flex flex-col min-h-screen bg-white text-neutral-950">
       {/* 01. Our Belief */}
-      <section className={`${detailSection} bg-white relative border-b border-neutral-200 overflow-hidden text-neutral-950`}>
-        <div className={`absolute inset-0 ${blueprint} opacity-30 pointer-events-none`} />
+      <section className="relative overflow-hidden border-b border-neutral-200 bg-gradient-to-br from-white via-[#fdfaf9] to-[#f8f3f1] py-[clamp(44px,5.5vw,84px)] text-neutral-950">
+        <div className={`absolute inset-0 ${blueprint} opacity-25 pointer-events-none`} />
 
-        <Container className="relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <AnimatedSection as="div" direction="left" margin="-60px"
-              className="lg:col-span-6 space-y-6"
+        <div className="relative z-10 w-full px-[clamp(20px,4vw,64px)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+            <AnimatedSection
+              as="div"
+              direction="left"
+              margin="-60px"
+              className="lg:col-span-7 flex flex-col justify-center space-y-6"
             >
-              <div className={`
-                inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/20 text-primary text-xs font-bold
-                uppercase tracking-wider font-mono border border-primary/30
-              `}>
-                <Heart className="w-3.5 h-3.5" />
-                <span>Our Belief</span>
-              </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-950 tracking-tight leading-tight">
+              <h1 className="text-[length:clamp(1rem,1.5vw,2rem)] font-extrabold text-heading tracking-[-0.035em] leading-[1.1]">
                 Creating a Positive Impact <span className="text-primary">Beyond Energy.</span>
               </h1>
 
-              <blockquote className="rounded-2xl border-l-4 border-primary bg-stone-50 p-6 shadow-sm">
-                <Quote className="mb-2 h-5 w-5 text-primary" aria-hidden="true" />
-                <p className="text-lg sm:text-xl font-bold text-neutral-950 leading-snug">
+              <blockquote className="rounded-2xl border border-[#eadfd9] border-l-4 border-l-primary bg-white p-2 sm:p-4 shadow-[0_8px_28px_rgba(33,20,20,0.05)]">
+                <Quote className=" h-5 w-5 text-primary" aria-hidden="true" />
+                <p className="text-lg sm:text-xl font-bold text-heading leading-snug">
                   &ldquo;In a free enterprise, the community is not just another stakeholder, but is in fact the very purpose of its existence.&rdquo;
                 </p>
-                <footer className="mt-2 text-sm font-semibold text-primary">&mdash; Jamsetji Tata</footer>
+                <footer className="mt-3 text-sm font-bold text-primary">&mdash; Jamsetji Tata</footer>
               </blockquote>
 
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
-                At Volga Solar Solutions, we believe that meaningful progress goes beyond business. It also means caring for the environment, supporting communities and contributing to the wellbeing of living beings.
-              </p>
-
-              <p className="text-base text-neutral-600 leading-relaxed">
-                Our CSR initiatives reflect our commitment to making a positive difference.
-              </p>
-
-              <div className="pt-2 flex items-center gap-4 text-xs font-mono text-neutral-600">
-                <span className="flex items-center gap-1.5 text-neutral-950 font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-primary" /> Community Empowerment
-                </span>
-                <span className="flex items-center gap-1.5 text-neutral-950 font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-primary" /> Sustainable Impact
-                </span>
+              <div className="space-y-3 text-base sm:text-[1.06rem] text-copy leading-[1.75]">
+                <p>
+                  At Volga Solar Solutions, sustainability extends beyond renewable energy generation. We believe in contributing positively to society and supporting community development initiatives.
+                </p>
+                <p>
+                  At Volga Solar Solutions, we believe that meaningful progress goes beyond business. It also means caring for the environment, supporting communities and contributing to the wellbeing of living beings.
+                </p>
+                <p>
+                  Our CSR initiatives reflect our commitment to making a positive difference.
+                </p>
               </div>
             </AnimatedSection>
 
-            <AnimatedSection as="div" direction="right" margin="-60px"
-              className="lg:col-span-6"
+            <AnimatedSection
+              as="div"
+              direction="right"
+              margin="-60px"
+              className="lg:col-span-5 flex justify-center lg:justify-end"
             >
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-neutral-200 group">
+              <div className="relative w-full max-w-[460px] aspect-[4/3] rounded-3xl overflow-hidden border border-[#e6dcd9] bg-stone-100 shadow-[0_20px_50px_rgba(33,20,20,0.12)] group">
                 <img
-                  src="/images/csr-community.jpg"
-                  alt="Community Development"
-                  className="w-full h-[400px] sm:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
+                  src="/images/csr-belief.jpg"
+                  alt="Community members planting saplings near solar panels"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
               </div>
             </AnimatedSection>
           </div>
-        </Container>
+        </div>
       </section>
 
       {/* 03. Three Ways We Make a Difference. (Nature, People, Animals) */}
@@ -207,39 +197,26 @@ export default function CSR({ onNavigate }) {
                 <div
                   key={area.title}
                   className={`motion-safe:hover:[translate:0_-6px]
-                    rounded-3xl bg-white border border-neutral-200 overflow-hidden shadow-xl hover:shadow-2xl
-                    hover:border-primary/50 transition-all flex flex-col group
+                    rounded-3xl bg-white border border-neutral-200 p-7 shadow-sm hover:shadow-xl
+                    hover:border-primary/50 transition-all flex flex-col justify-between group
                   `}
                 >
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={area.image}
-                      alt={area.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                    <div className="absolute top-3 left-3">
-                      <div className={`
-                        w-10 h-10 rounded-xl bg-white backdrop-blur-md text-primary border border-neutral-200 flex items-center
-                        justify-center shadow-sm
-                      `}>
-                        <Icon className="w-5 h-5" />
-                      </div>
+                  <div>
+                    <div className={`
+                      w-12 h-12 rounded-2xl bg-[#fbf6f5] text-primary border border-[#eee4e1] flex items-center
+                      justify-center shadow-sm mb-5 group-hover:bg-primary group-hover:text-white transition-colors
+                    `}>
+                      <Icon className="w-5 h-5" />
                     </div>
-                  </div>
-
-                  <div className="p-7 flex-1 flex flex-col justify-between">
-                    <div>
-                      <span className="text-[11px] font-mono font-bold text-neutral-600 uppercase tracking-wider block mb-1">
-                        Pillar 0{idx + 1}
-                      </span>
-                      <h3 className="text-lg font-bold text-neutral-950 group-hover:text-primary transition-colors leading-snug">
-                        {area.title}
-                      </h3>
-                      <p className="mt-2 text-xs text-neutral-600 leading-relaxed">
-                        {area.description}
-                      </p>
-                    </div>
+                    <span className="text-[11px] font-mono font-bold text-neutral-600 uppercase tracking-wider block mb-1.5">
+                      Pillar 0{idx + 1}
+                    </span>
+                    <h3 className="text-lg font-bold text-neutral-950 group-hover:text-primary transition-colors leading-snug">
+                      {area.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-neutral-600 leading-relaxed">
+                      {area.description}
+                    </p>
                   </div>
                 </div>
               );
@@ -251,72 +228,95 @@ export default function CSR({ onNavigate }) {
       {/* 05. Have an Initiative That Can Make a Difference? + Submit Your CSR Proposal */}
       <section className={`${detailSection} bg-stone-50 text-neutral-950`} aria-labelledby="csr-proposal-title">
         <Container>
-          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
-                CSR Partnerships
-              </span>
-              <h2 id="csr-proposal-title" className="text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
-                Have an Initiative That Can Make a Difference?
-              </h2>
-              <p className="text-base text-neutral-600 leading-relaxed">
-                We are committed to increasing our contribution towards society. If you have a proposal or initiative that aligns with our CSR focus areas, we invite you to share it with us.
-              </p>
+          <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#e8dad7] bg-white shadow-[0_18px_48px_rgba(45,22,22,0.07)] grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b border-[#eee4e1] bg-[#fbf6f5] p-[clamp(24px,3.5vw,42px)] lg:border-b-0 lg:border-r">
+              <div className="space-y-4">
+                <div />
+                <h2 id="csr-proposal-title" className="text-2xl sm:text-3xl font-extrabold text-heading leading-tight">
+                  Have an Initiative That Can Make a Difference?
+                </h2>
+                <p className="text-sm sm:text-base text-copy leading-relaxed">
+                  We are committed to increasing our contribution towards society. If you have a proposal or initiative that aligns with our CSR focus areas, we invite you to share it with us.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#eadfd9] bg-white/80 p-4 space-y-2.5">
+                <span className="block text-xs font-bold uppercase tracking-wider text-heading">Focus Areas</span>
+                <div className="flex flex-wrap gap-2">
+                  {focusAreas.map((area) => (
+                    <span
+                      key={area.title}
+                      className="rounded-full border border-[#e6dcd9] bg-white px-3 py-1 text-xs font-semibold text-copy"
+                    >
+                      {area.title}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-[var(--brand-line)] bg-white p-6 sm:p-8 text-heading shadow-[0_12px_36px_#2d16160c]">
-              <h3 className="text-xl font-extrabold text-heading">Submit Your CSR Proposal</h3>
-              <p className="mt-1 text-sm text-copy">
-                Tell us about your initiative and how it can contribute towards society.
-              </p>
-              <form className="mt-6 grid gap-4" onSubmit={handleProposalSubmit} onChange={() => setProposalDraft('')}>
-                <label className="grid gap-1.5 text-sm font-bold text-heading">
-                  <span>Name *</span>
+            <div className="lg:col-span-7 bg-white p-[clamp(24px,3.5vw,42px)]">
+              <div className="mb-6">
+                <h3 className="text-[1.35rem] font-extrabold tracking-tight text-heading sm:text-[1.5rem]">
+                  Submit Your CSR Proposal
+                </h3>
+                <p className="mt-1 text-sm text-copy">
+                  Tell us about your initiative and how it can contribute towards society.
+                </p>
+              </div>
+
+              <form className="grid grid-cols-1 sm:grid-cols-2 gap-4" onSubmit={handleProposalSubmit} onChange={() => setProposalDraft('')}>
+                <label className="grid gap-1.5">
+                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-heading">Name *</span>
                   <input
                     name="name"
                     type="text"
                     required
                     placeholder="Enter your name"
-                    className="min-h-11 rounded-lg border border-[#d6cfcd] bg-[#fcfaf9] px-4 text-sm font-normal text-heading placeholder:text-[#746b6a] focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    className="w-full min-h-[46px] rounded-xl border border-[#e2d8d5] bg-white px-3.5 py-2.5 text-sm font-medium text-heading placeholder:font-normal placeholder:text-[#8b8180] shadow-[0_1px_2px_rgba(23,22,22,0.03)] transition-all hover:border-[#cbbcb8] focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
                   />
                 </label>
-                <label className="grid gap-1.5 text-sm font-bold text-heading">
-                  <span>Phone *</span>
+                <label className="grid gap-1.5">
+                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-heading">Phone *</span>
                   <input
                     name="phone"
                     type="tel"
                     required
-                    placeholder="Enter your phone number"
-                    className="min-h-11 rounded-lg border border-[#d6cfcd] bg-[#fcfaf9] px-4 text-sm font-normal text-heading placeholder:text-[#746b6a] focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    placeholder="+91 XXXXX XXXXX"
+                    className="w-full min-h-[46px] rounded-xl border border-[#e2d8d5] bg-white px-3.5 py-2.5 text-sm font-medium text-heading placeholder:font-normal placeholder:text-[#8b8180] shadow-[0_1px_2px_rgba(23,22,22,0.03)] transition-all hover:border-[#cbbcb8] focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
                   />
                 </label>
-                <label className="grid gap-1.5 text-sm font-bold text-heading">
-                  <span>Proposal Overview *</span>
+                <label className="grid gap-1.5 sm:col-span-2">
+                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-heading">Proposal Overview *</span>
                   <textarea
                     name="overview"
                     rows={4}
                     required
-                    placeholder="Briefly describe your proposal..."
-                    className="rounded-lg border border-[#d6cfcd] bg-[#fcfaf9] p-4 text-sm font-normal text-heading placeholder:text-[#746b6a] focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    placeholder="Briefly describe your proposal and intended community impact..."
+                    className="w-full min-h-[112px] resize-y rounded-xl border border-[#e2d8d5] bg-white px-3.5 py-3 text-sm font-medium text-heading placeholder:font-normal placeholder:text-[#8b8180] shadow-[0_1px_2px_rgba(23,22,22,0.03)] transition-all hover:border-[#cbbcb8] focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
                   />
                 </label>
-                <label className="grid gap-1.5 text-sm font-bold text-heading">
-                  <span>Proposal Deck (If Any)</span>
+                <label className="grid gap-1.5 sm:col-span-2">
+                  <span className="text-[13px] font-semibold tracking-[-0.01em] text-heading">Proposal Deck (If Any)</span>
                   <input
                     name="deck"
                     type="url"
-                    placeholder="Optional document / deck link"
-                    className="min-h-11 rounded-lg border border-[#d6cfcd] bg-[#fcfaf9] px-4 text-sm font-normal text-heading placeholder:text-[#746b6a] focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    placeholder="Optional document or presentation link"
+                    className="w-full min-h-[46px] rounded-xl border border-[#e2d8d5] bg-white px-3.5 py-2.5 text-sm font-medium text-heading placeholder:font-normal placeholder:text-[#8b8180] shadow-[0_1px_2px_rgba(23,22,22,0.03)] transition-all hover:border-[#cbbcb8] focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10"
                   />
                 </label>
-                <button
-                  type="submit"
-                  className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-extrabold text-white transition-colors hover:bg-primary-deep"
-                >
-                  Share Your Proposal <ArrowRight size={16} aria-hidden="true" />
-                </button>
+                <div className="sm:col-span-2 pt-2 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-xs text-copy">Opens a pre-filled email draft to our CSR team.</p>
+                  <button
+                    type="submit"
+                    className="group inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-extrabold text-white shadow-[0_6px_18px_rgba(192,2,15,0.2)] transition-colors hover:bg-primary-deep"
+                  >
+                    <span>Share Your Proposal</span>
+                    <ArrowRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+                  </button>
+                </div>
                 {proposalDraft && (
-                  <p role="status" className="text-xs text-copy">
+                  <p role="status" className="sm:col-span-2 text-xs text-copy">
                     If your email draft did not open, <a href={proposalDraft} className="text-primary-deep underline">try opening it again</a> or email <a href={`mailto:${contactInfo.email}`} className="text-primary-deep underline">{contactInfo.email}</a>.
                   </p>
                 )}

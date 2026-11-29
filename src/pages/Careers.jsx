@@ -44,7 +44,7 @@ export default function Careers({ onNavigate }) {
 
   return (
     <div className="flex flex-col min-h-screen bg-white text-neutral-950">
-      {/* 01. Work on What Powers the Future. */}
+      {/* 01 & 02. Be Part of the Energy That Moves Tomorrow. / Work on What Powers the Future. */}
       <section className={`${detailSection} bg-stone-50 border-b border-neutral-200 text-neutral-950`}>
         <Container>
           <div className="max-w-4xl mx-auto text-center space-y-4">
@@ -52,9 +52,12 @@ export default function Careers({ onNavigate }) {
               Careers at Volga Solar Solutions
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-950">
-              Work on What Powers the Future.
+              Be Part of the Energy That Moves Tomorrow.
             </h1>
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
+              Volga Solar Solutions offers opportunities for professionals who are passionate about renewable energy and engineering innovation. We provide a dynamic work environment with opportunities to work on impactful renewable energy projects.
+            </p>
+            <p className="text-base text-neutral-600 leading-relaxed">
               Renewable energy is shaping the way the world thinks about power, sustainability and infrastructure. At Volga Solar Solutions, professionals have opportunities to be part of this evolving sector through work across renewable energy projects, engineering and operations.
             </p>
           </div>
@@ -95,20 +98,12 @@ export default function Careers({ onNavigate }) {
                     `}>
                       <Icon className="w-7 h-7" />
                     </div>
-                    <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider block mb-2">
-                      0{idx + 1}. Career Area
+                    <span className="text-xl font-mono group-hover:text-primary uppercase block mb-2">
+                      0{idx + 1}.{area.title}
                     </span>
-                    <h3 className="text-xl font-bold text-neutral-950 group-hover:text-primary transition-colors mb-2">
-                      {area.title}
-                    </h3>
                     <p className="text-sm text-neutral-600 leading-relaxed">
                       {area.desc}
                     </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-neutral-200 flex items-center justify-between text-xs font-mono text-primary font-semibold">
-                    <span>Volga Solar Solutions</span>
-                    <CheckCircle2 className="w-4 h-4" />
                   </div>
                 </div>
               );
@@ -118,23 +113,54 @@ export default function Careers({ onNavigate }) {
       </section>
 
       {/* 04. Explore Open Positions + 05. Your Next Opportunity Could Start Here. */}
-      <section className={`
-        ${pageWidth} ${sectionSpacing} grid grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] items-start
-        gap-[clamp(24px,5vw,65px)] [&_h2]:[text-wrap:initial] [&>div>p]:[margin:14px_0] compact:grid-cols-1
-      `} id="apply" aria-labelledby="careers-form-title">
-        <div className="space-y-4">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
-            Explore Open Positions
-          </span>
-          <h2 id="careers-form-title">Your Next Opportunity Could Start Here.</h2>
-          <p>
-            Discover opportunities to become part of Volga Solar Solutions. Even if you don&apos;t find a suitable opening, you can still express your interest in joining Volga Solar Solutions.
-          </p>
-          <p>
-            We welcome applications from professionals who are passionate about renewable energy and engineering innovation.
-          </p>
+      <section className="bg-stone-50 py-[clamp(43px,5.5vw,74px)]" id="apply" aria-labelledby="careers-form-title">
+        <div className={pageWidth}>
+          <div className="overflow-hidden rounded-3xl border border-[#e8dad7] bg-white shadow-[0_18px_48px_rgba(45,22,22,0.07)] grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b border-[#eee4e1] bg-[#fbf6f5] p-[clamp(24px,3.5vw,42px)] lg:border-b-0 lg:border-r">
+              <div className="space-y-4">
+                <div />
+                <span className="block text-xs font-extrabold uppercase tracking-[0.14em] text-primary">
+                  Explore Open Positions
+                </span>
+                <h2 id="careers-form-title" className="text-2xl sm:text-3xl font-extrabold text-heading leading-tight">
+                  Your Next Opportunity Could Start Here.
+                </h2>
+                <p className="text-sm sm:text-base text-copy leading-relaxed">
+                  Discover opportunities to become part of Volga Solar Solutions. Even if you don&apos;t find a suitable opening, you can still express your interest in joining Volga Solar Solutions.
+                </p>
+                <p className="text-sm text-copy leading-relaxed">
+                  We welcome applications from professionals who are passionate about renewable energy and engineering innovation.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#eadfd9] bg-white/80 p-4 space-y-2.5">
+                <span className="block text-xs font-bold uppercase tracking-wider text-heading">Career Tracks</span>
+                <div className="flex flex-wrap gap-2">
+                  {careerAreas.map((area) => (
+                    <span
+                      key={area.title}
+                      className="rounded-full border border-[#e6dcd9] bg-white px-3 py-1 text-xs font-semibold text-copy"
+                    >
+                      {area.title}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 bg-white p-[clamp(24px,3.5vw,42px)]">
+              <div className="mb-6">
+                <h3 className="text-[1.35rem] font-extrabold tracking-tight text-heading sm:text-[1.5rem]">
+                  Apply to Volga Solar Solutions
+                </h3>
+                <p className="mt-1 text-sm text-copy">
+                  Share your background, area of interest, and résumé link.
+                </p>
+              </div>
+              <EnquiryForm career embedded />
+            </div>
+          </div>
         </div>
-        <EnquiryForm career />
       </section>
     </div>
   );

@@ -9,14 +9,14 @@ const ecosystemAreas = [
   {
     title: 'Solar Asset Management',
     description: 'Maximising renewable energy asset performance.',
-    image: '/images/solar-farm-aerial.jpg',
+    image: '/images/about-solar-asset-inspection.jpg',
     links: [{ label: 'Explore Asset Management', href: '#/asset-management' }],
     primaryHref: '#/asset-management',
   },
   {
     title: 'Rooftop Solar',
     description: 'Solar solutions through CAPEX and OPEX models.',
-    image: '/images/rooftop-capex.jpg',
+    image: '/images/hero-rooftop-4k.jpg',
     links: [
       { label: 'Rooftop CAPEX', href: '#/rooftop-capex' },
       { label: 'Rooftop OPEX', href: '#/rooftop-opex' },
@@ -26,7 +26,7 @@ const ecosystemAreas = [
   {
     title: 'Battery Energy Storage',
     description: 'Design, integration and management of BESS solutions.',
-    image: '/images/bess-storage-system.jpg',
+    image: '/images/bess-facility.jpg',
     links: [{ label: 'Explore BESS', href: '#/bess' }],
     primaryHref: '#/bess',
   },
@@ -53,7 +53,6 @@ export default function About() {
       <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="purpose-title">
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-[clamp(26px,5vw,68px)] compact:grid-cols-1">
           <AnimatedSection as="div" direction="left" margin="-40px" className="space-y-4">
-            <p className={eyebrow}>About Us</p>
             <h2 id="purpose-title">Energy Is the Asset. <span className="text-primary">Performance Is the Purpose.</span></h2>
             <p>
               Volga Solar Solutions is a renewable energy services company specialising in solar asset management,

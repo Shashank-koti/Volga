@@ -54,7 +54,6 @@ export default function PortfolioMap() {
             <button key={name} type="button" onClick={() => setActive(index)} aria-pressed={active === index}>{name}</button>
           ))}
         </div>
-        <div className="flex flex-wrap gap-[3px_12px] pt-3 min-h-[39px] text-[length:.875rem] [&_span]:text-copy" aria-live="polite"><strong>{state.name}</strong><span>{state.clients}</span></div>
       </div>
     </div>
   );

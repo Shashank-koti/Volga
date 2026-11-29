@@ -36,12 +36,15 @@ export default function AssetManagement() {
         <Container className="relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
-              Solar Asset Management
+              Solar Services &mdash; {assetManagementData.title}
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-950">
               Our Asset Management Approach
             </h1>
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-3xl mx-auto">
+              {assetManagementData.intro}
+            </p>
+            <p className="text-base text-neutral-600 leading-relaxed max-w-3xl mx-auto">
               Our asset management approach combines <span className="text-neutral-950 font-semibold">technical expertise</span>, <span className="text-neutral-950 font-semibold">operational oversight</span>, and <span className="text-neutral-950 font-semibold">performance analytics</span>.
             </p>
 

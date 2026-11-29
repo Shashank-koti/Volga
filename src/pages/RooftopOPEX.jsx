@@ -36,7 +36,7 @@ export default function RooftopOPEX() {
                 bg-primary/20 text-primary border border-primary/30 font-mono
               `}>
                 <Building className="w-3.5 h-3.5" />
-                <span>Zero Upfront Investment</span>
+                <span>{rooftopOpexData.title}</span>
               </span>
 
               <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
@@ -44,6 +44,10 @@ export default function RooftopOPEX() {
               </h1>
 
               <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
+                {rooftopOpexData.intro}
+              </p>
+
+              <p className="text-base text-neutral-600 leading-relaxed font-normal">
                 {rooftopOpexData.subIntro}
               </p>
             </AnimatedSection>

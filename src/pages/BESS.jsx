@@ -54,6 +54,9 @@ export default function BESS({ onNavigate }) {
               </h1>
 
               <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-medium">
+                {bessData.intro}
+              </p>
+              <p className="text-base text-neutral-600 leading-relaxed font-normal">
                 {bessData.subIntro}
               </p>
 

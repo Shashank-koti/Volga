@@ -1,34 +1,41 @@
+import { ArrowRight } from 'lucide-react';
 import { button } from '../../styles/volga';
 import { useState } from 'react';
 import { contactInfo } from '../../data/navigation';
 
 const quoteFields = [
-  { name: 'name', label: 'Full name', autoComplete: 'name', required: true },
-  { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'company', label: 'Company', autoComplete: 'organization', required: true },
-  { name: 'phone', label: 'Phone (optional)', type: 'tel', autoComplete: 'tel' },
-  { name: 'service', label: 'Service', options: ['Ground-Mount Solar', 'Rooftop Solar CAPEX', 'Rooftop Solar OPEX', 'Battery Energy Storage', 'Other'], required: true },
-  { name: 'details', label: 'Project details', textarea: true, required: true },
+  { name: 'name', label: 'Full name', autoComplete: 'name', placeholder: 'Enter your full name', required: true },
+  { name: 'email', label: 'Work email', type: 'email', autoComplete: 'email', placeholder: 'name@company.com', required: true },
+  { name: 'company', label: 'Company', autoComplete: 'organization', placeholder: 'Your company name', required: true },
+  { name: 'phone', label: 'Phone (optional)', type: 'tel', autoComplete: 'tel', placeholder: 'Phone number' },
+  { name: 'service', label: 'Service', options: ['Ground-Mount Solar', 'Rooftop Solar CAPEX', 'Rooftop Solar OPEX', 'Battery Energy Storage', 'Other'], required: true, full: true },
+  { name: 'details', label: 'Project details', textarea: true, placeholder: 'Share site capacity, location, or project requirements...', required: true, full: true },
 ];
 
 const careerFields = [
   { name: 'name', label: 'Full Name *', autoComplete: 'name', placeholder: 'Enter your full name', required: true },
-  { name: 'email', label: 'Email Address *', type: 'email', autoComplete: 'email', placeholder: 'Enter your email', required: true },
-  { name: 'phone', label: 'Phone Number *', type: 'tel', autoComplete: 'tel', placeholder: 'Enter your phone number', required: true },
+  { name: 'email', label: 'Email Address *', type: 'email', autoComplete: 'email', placeholder: 'name@example.com', required: true },
+  { name: 'phone', label: 'Phone Number *', type: 'tel', autoComplete: 'tel', placeholder: '+91 XXXXX XXXXX', required: true },
   { name: 'area', label: 'Area of Interest *', options: ['Solar Engineering', 'Operations & Maintenance', 'Project Management', 'Energy Analytics', 'Other Opportunities'], required: true },
-  { name: 'resume', label: 'Resume / Portfolio Link', type: 'url', placeholder: 'Paste your resume link' },
-  { name: 'details', label: 'Tell Us About Yourself', textarea: true, placeholder: 'Briefly introduce yourself and your experience...', required: true },
+  { name: 'resume', label: 'Resume / Portfolio Link', type: 'url', placeholder: 'Paste link to your resume or LinkedIn', full: true },
+  { name: 'details', label: 'Tell Us About Yourself *', textarea: true, placeholder: 'Briefly introduce yourself and your experience...', required: true, full: true },
 ];
 
 const contactFields = [
   { name: 'name', label: 'Name *', autoComplete: 'name', placeholder: 'Enter your name', required: true },
   { name: 'company', label: 'Company', autoComplete: 'organization', placeholder: 'Your company name' },
-  { name: 'email', label: 'Email *', type: 'email', autoComplete: 'email', placeholder: 'Enter your email', required: true },
-  { name: 'phone', label: 'Phone *', type: 'tel', autoComplete: 'tel', placeholder: 'Enter your phone number', required: true },
-  { name: 'message', label: 'Message *', textarea: true, placeholder: 'How can we help you?', required: true },
+  { name: 'email', label: 'Email *', type: 'email', autoComplete: 'email', placeholder: 'name@company.com', required: true },
+  { name: 'phone', label: 'Phone *', type: 'tel', autoComplete: 'tel', placeholder: '+91 XXXXX XXXXX', required: true },
+  { name: 'message', label: 'Message *', textarea: true, placeholder: 'Tell us about your project, partnership, or service request...', required: true, full: true },
 ];
 
-export default function EnquiryForm({ career = false, contact = false }) {
+const fieldControlStyle = `
+  w-full min-h-[46px] rounded-xl border border-[#e2d8d5] bg-white px-3.5 py-2.5 text-sm font-medium text-heading
+  placeholder:font-normal placeholder:text-[#8b8180] shadow-[0_1px_2px_rgba(23,22,22,0.03)] transition-all
+  hover:border-[#cbbcb8] focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/10
+`;
+
+export default function EnquiryForm({ career = false, contact = false, embedded = false }) {
   const [emailDraft, setEmailDraft] = useState('');
   const fields = career ? careerFields : contact ? contactFields : quoteFields;
 
@@ -49,39 +56,66 @@ export default function EnquiryForm({ career = false, contact = false }) {
     window.location.href = draft;
   }
 
+  const wrapperClass = embedded
+    ? ''
+    : career || contact
+      ? 'rounded-2xl border border-[#e8dad7] bg-white p-[clamp(22px,3vw,34px)] shadow-[0_14px_40px_rgba(45,22,22,0.06)]'
+      : '';
+
   return (
-    <form className={`
-      grid grid-cols-2 gap-3.5 [&_label]:grid [&_label]:gap-[7px] [&_label]:text-heading [&_label]:text-[length:.875rem]
-      [&_label]:font-[750] [&_:is(input,select,textarea)]:w-full [&_:is(input,select,textarea)]:min-h-[45px]
-      [&_:is(input,select,textarea)]:[padding:10px_12px] [&_:is(input,select,textarea)]:[border:1px_solid_#d6cfcd]
-      [&_:is(input,select,textarea)]:rounded
-      [&_:is(input,select,textarea)]:text-heading [&_:is(input,select,textarea)]:text-[length:1rem]
-      [&_:is(input,select,textarea)]:[font-weight:500] [&_textarea]:[resize:vertical] form-phone:grid-cols-1
-      ${career || contact
-        ? 'rounded-[7px] bg-surface [padding:clamp(15px,2.5vw,28px)] [border:1px_solid_var(--brand-line)] [&_:is(input,select,textarea)]:bg-white'
-        : '[&_:is(input,select,textarea)]:bg-white/55 [&_:is(input,select,textarea)]:focus:bg-white/85'}
-    `} onSubmit={openEmail} onChange={() => setEmailDraft('')}>
-      {fields.map(({ name, label, type = 'text', autoComplete, placeholder, required, options, textarea }) => (
-        <label key={name} className={textarea || options || type === 'url' ? 'col-span-full' : ''}>
-          <span>{label}</span>
+    <form
+      className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${wrapperClass}`}
+      onSubmit={openEmail}
+      onChange={() => setEmailDraft('')}
+    >
+      {fields.map(({ name, label, type = 'text', autoComplete, placeholder, required, options, textarea, full }) => (
+        <label key={name} className={`grid gap-1.5 ${full ? 'sm:col-span-2' : ''}`}>
+          <span className="text-[13px] font-semibold tracking-[-0.01em] text-heading">{label}</span>
           {options ? (
-            <select name={name} required={required} defaultValue="">
+            <select name={name} required={required} defaultValue="" className={fieldControlStyle}>
               <option value="" disabled>Select one</option>
               {options.map((option) => <option key={option}>{option}</option>)}
             </select>
           ) : textarea ? (
-            <textarea name={name} rows={4} maxLength={1000} placeholder={placeholder} required={required} />
+            <textarea
+              name={name}
+              rows={4}
+              maxLength={1000}
+              placeholder={placeholder}
+              required={required}
+              className={`${fieldControlStyle} min-h-[112px] resize-y py-3`}
+            />
           ) : (
-            <input name={name} type={type} autoComplete={autoComplete} placeholder={placeholder} maxLength={type === 'url' ? 350 : 150} required={required} />
+            <input
+              name={name}
+              type={type}
+              autoComplete={autoComplete}
+              placeholder={placeholder}
+              maxLength={type === 'url' ? 350 : 150}
+              required={required}
+              className={fieldControlStyle}
+            />
           )}
         </label>
       ))}
-      <div className="col-span-full [&_p]:mt-2.5 [&_p]:text-[length:.88rem] [&_a]:text-primary-deep [&_a]:underline">
-        <button className={button} type="submit">
-          {career ? 'Submit Application' : contact ? 'Send Inquiry' : 'Open Quote Email'}
-        </button>
-        <p>{career ? 'Your email app opens a draft. You can attach your résumé before sending.' : 'Your email app opens a draft for you to review and send.'}</p>
-        {emailDraft && <p role="status">If your draft didn’t open, <a href={emailDraft}>try opening it again</a> or email <a href={'mailto:' + contactInfo.email}>{contactInfo.email}</a>.</p>}
+      <div className="sm:col-span-2 pt-2 flex flex-col gap-2.5 [&_a]:text-primary-deep [&_a]:underline">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-copy">
+            {career ? 'Opens your email draft so you can attach your résumé before sending.' : 'Opens a pre-filled email draft for you to review and send.'}
+          </p>
+          <button
+            className={`${button} group w-full sm:w-auto min-h-[46px] rounded-xl px-6 shadow-[0_6px_18px_rgba(192,2,15,0.2)]`}
+            type="submit"
+          >
+            <span>{career ? 'Submit Application' : contact ? 'Send Inquiry' : 'Open Quote Email'}</span>
+            <ArrowRight size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5" aria-hidden="true" />
+          </button>
+        </div>
+        {emailDraft && (
+          <p role="status" className="text-xs text-copy">
+            If your draft didn’t open, <a href={emailDraft}>try opening it again</a> or email <a href={'mailto:' + contactInfo.email}>{contactInfo.email}</a>.
+          </p>
+        )}
       </div>
     </form>
   );

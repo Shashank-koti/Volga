@@ -29,52 +29,52 @@ export default function Contact() {
   return (
     <>
       {/* 01. Main Contact Section + 02. Inquiry Form */}
-      <section
-        className={`
-          ${pageWidth} ${sectionSpacing} grid grid-cols-[minmax(0,.85fr)_minmax(0,1.15fr)] items-start
-          gap-[clamp(24px,5vw,65px)] [&_h1]:[text-wrap:initial] compact:grid-cols-1
-        `}
-        aria-labelledby="contact-title"
-      >
-        <div className="space-y-6">
-          <div>
-            <p className={eyebrow}>Get in Touch</p>
-            <h1 id="contact-title">{contactInfo.companyName}</h1>
-            <p className="mt-3">
-              For project inquiries, partnerships, or service requests, please reach out to our team.
-            </p>
-          </div>
+      <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="contact-title">
+        <div className="overflow-hidden rounded-3xl border border-[#e8dad7] bg-white shadow-[0_18px_48px_rgba(45,22,22,0.07)] grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b border-[#eee4e1] bg-[#fbf6f5] p-[clamp(24px,3.5vw,42px)] lg:border-b-0 lg:border-r">
+            <div className="space-y-4">
+              <div />
+              <h1 id="contact-title" className="text-[length:var(--page-title-size)] font-extrabold leading-tight text-heading">
+                {contactInfo.companyName}
+              </h1>
+              <p className="text-sm sm:text-base text-copy leading-relaxed">
+                For project inquiries, partnerships, or service requests, please reach out to our team.
+              </p>
 
-          <div className="grid gap-3 rounded-xl border border-[var(--brand-line)] bg-surface p-5">
-            <div className="flex items-center gap-3 text-sm">
-              <Mail size={18} className="text-primary shrink-0" aria-hidden="true" />
-              <div>
-                <span className="block text-xs font-bold uppercase tracking-wider text-copy">Email</span>
-                <a className={textLink} href={'mailto:' + contactInfo.email}>{contactInfo.email}</a>
+              <div className="grid gap-3 pt-2">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-[#eadfd9] bg-white p-4 shadow-[0_2px_10px_rgba(33,20,20,0.03)]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                    <Mail size={18} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-copy">Email</span>
+                    <a className={`${textLink} text-sm break-all`} href={'mailto:' + contactInfo.email}>{contactInfo.email}</a>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3.5 rounded-2xl border border-[#eadfd9] bg-white p-4 shadow-[0_2px_10px_rgba(33,20,20,0.03)]">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                    <Phone size={18} aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-copy">Phone</span>
+                    <span className="text-sm font-bold text-heading">{contactInfo.phoneDisplay}</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div className="flex items-center gap-3 text-sm">
-              <Phone size={18} className="text-primary shrink-0" aria-hidden="true" />
-              <div>
-                <span className="block text-xs font-bold uppercase tracking-wider text-copy">Phone</span>
-                <span className="font-semibold text-heading">{contactInfo.phoneDisplay}</span>
-              </div>
-            </div>
           </div>
 
-          <div className="grid gap-2.5 [padding:clamp(18px,2.5vw,28px)] [border:1px_solid_var(--brand-line)] rounded-[7px] bg-white">
-            <h3 className="text-lg font-extrabold">Quick Actions</h3>
-            <p className="text-sm text-copy">Request a tailored project quotation or explore career opportunities.</p>
-            <div className="mt-2 flex flex-wrap gap-3">
-              <a className={button} href={quoteFormHash} aria-haspopup="dialog">Request a Quote</a>
-              <a className={outlineButton} href="#/careers#apply">Job Enquiry</a>
+          <div className="lg:col-span-7 bg-white p-[clamp(24px,3.5vw,42px)]">
+            <div className="mb-6">
+              <h2 className="text-[1.35rem] font-extrabold tracking-tight text-heading sm:text-[1.5rem]">
+                Inquiry Form
+              </h2>
+              <p className="mt-1 text-sm text-copy">
+                Share your details and our team will get back to you promptly.
+              </p>
             </div>
+            <EnquiryForm contact embedded />
           </div>
-        </div>
-
-        <div>
-          <h3 className="mb-3 text-xl font-extrabold text-heading">Inquiry Form</h3>
-          <EnquiryForm contact />
         </div>
       </section>
 
