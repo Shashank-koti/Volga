@@ -4,7 +4,7 @@ import AnimatedSection from '../components/common/AnimatedSection';
 import ProcurementSystem from '../components/common/ProcurementSystem';
 import { contactInfo } from '../data/navigation';
 import { procurementData } from '../data/services';
-import { button, detailCard, eyebrow, outlineButton, pageWidth, sectionSpacing } from '../styles/volga';
+import { button, detailCard, outlineButton, pageWidth, sectionSpacing } from '../styles/volga';
 
 const registrationFields = [
   { name: 'companyName', label: 'Company name', autoComplete: 'organization', placeholder: 'Legal company name', full: true },
@@ -61,7 +61,6 @@ function RegistrationField({ field, value, error, onChange }) {
 
 export default function Procurement() {
   const fileInput = useRef(null);
-  const [selectedCategory, setSelectedCategory] = useState(0);
   const [values, setValues] = useState(emptyFields);
   const [selectedFile, setSelectedFile] = useState(null);
   const [dragging, setDragging] = useState(false);
@@ -111,7 +110,6 @@ export default function Procurement() {
       {/* 01 & 02. Quality in Every Choice. Every Procurement Decision Starts with Quality. */}
       <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="procurement-quality-title">
         <div className="mb-8 max-w-[66ch]">
-          <p className={eyebrow}>Procurement Philosophy</p>
           <h1 id="procurement-quality-title">Every Procurement Decision <span className="text-primary">Starts with Quality.</span></h1>
           <p className="mt-3">
             {procurementData.intro} {procurementData.subIntro}
@@ -152,17 +150,14 @@ export default function Procurement() {
             className="grid grid-cols-3 gap-5 portfolio-tablet:grid-cols-2 portfolio-phone:grid-cols-1"
           >
             {procurementData.categoryGrid.map(({ number, title, image }, idx) => {
-              const isSelected = selectedCategory === idx;
               return (
                 <button
                   key={number}
                   type="button"
-                  onClick={() => setSelectedCategory(idx)}
-                  aria-pressed={isSelected}
                   className={`
                     group text-left overflow-hidden rounded-xl border bg-white transition-all duration-250
                     hover:-translate-y-1 hover:shadow-[0_12px_28px_#2d161614]
-                    ${isSelected ? 'border-primary ring-2 ring-primary/20 shadow-[0_12px_28px_#c0020f14]' : 'border-[var(--brand-line)]'}
+                    border-[var(--brand-line)]
                   `}
                 >
                   <div className="relative aspect-[1.65] overflow-hidden bg-surface">
@@ -187,32 +182,6 @@ export default function Procurement() {
 
       {/* 04. Building Strong Supplier Partnerships & 05. Become a Vendor Partner */}
       <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="vendor-partner-title">
-        <div className="mb-8 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-6 rounded-2xl border border-[var(--brand-line)] bg-surface p-[clamp(22px,3.5vw,38px)] compact:grid-cols-1">
-          <div className="space-y-3">
-            <span className="inline-block rounded-full bg-primary/15 px-3 py-1 text-xs font-bold text-primary-deep">
-              Vendor Partnerships
-            </span>
-            <h2 id="vendor-partner-title" className="text-[length:var(--section-title-size)] font-extrabold text-heading">
-              Building Strong Supplier Partnerships.
-            </h2>
-            <p className="text-sm sm:text-base text-copy leading-relaxed">
-              Interested in working with Volga? {procurementData.vendorPartnerships.text} Connect with our procurement team to explore potential vendor partnerships.
-            </p>
-          </div>
-          <div className="rounded-xl border border-[var(--brand-line)] bg-white p-5 space-y-3 shadow-[0_6px_18px_#2d161608]">
-            <h3 className="text-lg font-extrabold text-heading">Vendor Partnership Enquiry</h3>
-            <p className="text-xs sm:text-sm text-copy">
-              {procurementData.vendorPartnerships.ctaText}
-            </p>
-            <a
-              href="#procurement-registration-panel"
-              className={`${button} w-full rounded-xl`}
-            >
-              Contact Our Procurement Team <ArrowRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
         {/* Supplier registration form + animated ProcurementSystem */}
         <div
           id="procurement-registration-panel"

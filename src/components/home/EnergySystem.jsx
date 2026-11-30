@@ -47,7 +47,6 @@ export default function EnergySystem() {
         compact:items-start compact:flex-col compact:gap-[13px]
       `}>
         <div>
-          <p className={eyebrow}>Smart Energy Solutions</p>
           <h2 id="energy-title">Energy Takes Many Forms.<span>We Bring Them Together.</span></h2>
         </div>
       </div>

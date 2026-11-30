@@ -1,4 +1,4 @@
-import { pageWidth, sectionSpacing, eyebrow, outlineButton, detailCard } from '../styles/volga';
+import { pageWidth, sectionSpacing, outlineButton, detailCard } from '../styles/volga';
 import PortfolioMap from '../components/common/PortfolioMap';
 import Approach from '../components/home/Approach';
 import SunlitMedia from '../components/common/SunlitMedia';
@@ -77,7 +77,6 @@ export default function About() {
       <section className="bg-surface [border-block:1px_solid_var(--brand-line)] py-[clamp(42px,5.5vw,74px)]" aria-labelledby="ecosystem-title">
         <div className={pageWidth}>
           <div className="mb-8 max-w-[66ch]">
-            <p className={eyebrow}>Volga Solar Solutions</p>
             <h2 id="ecosystem-title" className="text-[length:var(--section-title-size)] font-extrabold tracking-[-.03em] text-heading">
               Three Areas. One Integrated <span>Energy Ecosystem.</span>
             </h2>
@@ -130,7 +129,6 @@ export default function About() {
       {/* 04. The Expertise Behind Our Energy Solutions. */}
       <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="expertise-title">
         <div className="mb-8 max-w-[66ch]">
-          <p className={eyebrow}>Our Capabilities</p>
           <h2 id="expertise-title">The Expertise Behind <span>Our Energy Solutions.</span></h2>
           <p className="mt-3">
             Our team combines expertise in project management, engineering and operations with advanced AI-driven
@@ -160,7 +158,6 @@ export default function About() {
       <section className="bg-surface [border-block:1px_solid_var(--brand-line)] py-[clamp(42px,5.5vw,74px)]" aria-labelledby="shared-title">
         <div className={pageWidth}>
           <div className="mb-8 max-w-[64ch]">
-            <p className={eyebrow}>Stakeholder Ecosystem</p>
             <h2 id="shared-title" className="text-[length:var(--section-title-size)] font-extrabold tracking-[-.03em] text-heading">
               Renewable Energy Is a <span>Shared Responsibility.</span>
             </h2>

@@ -53,10 +53,7 @@ export default function Projects({ onNavigate }) {
       <section className={`${detailSection} border-b border-neutral-200 bg-white`} aria-labelledby="projects-title">
         <Container>
           <div className="max-w-3xl space-y-3">
-            <h1 id="projects-title" className="text-[length:var(--page-title-size)] font-extrabold leading-tight">
-              {projectsPageData.title}
-            </h1>
-            <p className="font-bold text-heading">{projectsPageData.headline}</p>
+            <p className="font-bold text-heading text-primary">{projectsPageData.headline}</p>
             <p>{projectsPageData.intro}</p>
             <p>{projectsPageData.subIntro}</p>
           </div>
@@ -143,7 +140,7 @@ export default function Projects({ onNavigate }) {
       <section className={`${detailSection} border-b border-neutral-200 bg-surface`} aria-labelledby="projects-presence-title">
         <Container className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-10">
           <div className="max-w-lg">
-            <h2 id="projects-presence-title">{projectsPageData.presence.title}</h2>
+            <h2 id="projects-presence-title">{projectsPageData.presence.title}<span className="text-primary"> India.</span></h2>
             <p className="mt-3">{projectsPageData.presence.description}</p>
           </div>
           <PortfolioMap />

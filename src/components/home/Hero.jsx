@@ -38,7 +38,6 @@ export default function Hero() {
             [&>p:not(.brand-kicker)]:text-[length:clamp(1rem,1.16vw,1.12rem)]
           `}
         >
-          <p className={`${eyebrow} !text-[#ff9b95]`}>Volga Solar Solutions</p>
           <h1 id="home-title ">
             Reliable Renewable <span className='text-primary'>Energy Solutions</span>
           </h1>

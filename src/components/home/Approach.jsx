@@ -11,8 +11,7 @@ const principles = [
 ];
 
 export default function Approach({
-  heading = 'Our Approach',
-  subtitle = 'We focus on three core principles:',
+  heading = 'Three principles. One Goal',
   showNumbering = false,
   showQuoteCta = true,
 }) {
@@ -23,7 +22,7 @@ export default function Approach({
     <section className="bg-surface [border-block:1px_solid_var(--brand-line)] [&_.section-bar_p]:mt-[9px]" id="our-approach" aria-labelledby="approach-title">
       <div className={`${pageWidth} ${sectionSpacing}`}>
         <div className={sectionBar}>
-          <div><h2 id="approach-title">{heading}</h2><p>{subtitle}</p></div>
+          <div><h2 id="approach-title">{heading}</h2></div>
           {showQuoteCta && (
             <a className={button} href={quoteFormHash} aria-haspopup="dialog">Request a Quote</a>
           )}

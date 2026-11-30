@@ -1,4 +1,4 @@
-import AnimatedSection from '../components/common/AnimatedSection';
+﻿import AnimatedSection from '../components/common/AnimatedSection';
 import { detailSection, blueprint } from '../styles/volga';
 import { contactInfo } from '../data/navigation';
 import React, { useState } from 'react';
@@ -238,20 +238,6 @@ export default function CSR({ onNavigate }) {
                 <p className="text-sm sm:text-base text-copy leading-relaxed">
                   We are committed to increasing our contribution towards society. If you have a proposal or initiative that aligns with our CSR focus areas, we invite you to share it with us.
                 </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#eadfd9] bg-white/80 p-4 space-y-2.5">
-                <span className="block text-xs font-bold uppercase tracking-wider text-heading">Focus Areas</span>
-                <div className="flex flex-wrap gap-2">
-                  {focusAreas.map((area) => (
-                    <span
-                      key={area.title}
-                      className="rounded-full border border-[#e6dcd9] bg-white px-3 py-1 text-xs font-semibold text-copy"
-                    >
-                      {area.title}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 

@@ -1,7 +1,7 @@
-import { pageWidth, sectionSpacing, textLink, button, outlineButton, detailCard, eyebrow } from '../styles/volga';
+import { pageWidth, sectionSpacing, textLink, detailCard } from '../styles/volga';
 import EnquiryForm from '../components/common/EnquiryForm';
 import AnimatedSection from '../components/common/AnimatedSection';
-import { contactInfo, quoteFormHash } from '../data/navigation';
+import { contactInfo } from '../data/navigation';
 import { ArrowRight, BatteryCharging, Mail, PanelsTopLeft, Phone, Sun } from 'lucide-react';
 
 const exploreSolutions = [
@@ -28,17 +28,30 @@ const exploreSolutions = [
 export default function Contact() {
   return (
     <>
-      {/* 01. Main Contact Section + 02. Inquiry Form */}
-      <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="contact-title">
+      {/* 01. Let's Start a Conversation. */}
+      <section className="bg-surface [border-bottom:1px_solid_var(--brand-line)] [&_h1_span]:text-primary" aria-labelledby="contact-title">
+        <div className={`${pageWidth} ${sectionSpacing} text-center`}>
+          <div className="mx-auto max-w-[62ch]">
+            <h1 id="contact-title">
+              Let&apos;s Start a <span>Conversation.</span>
+            </h1>
+            <p className="mt-4 text-base sm:text-lg text-copy leading-relaxed">
+              For project inquiries, partnerships, or service requests, please reach out to our team.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 02. Main Contact Section + Inquiry Form */}
+      <section className={`${pageWidth} ${sectionSpacing}`} aria-labelledby="contact-details-title">
         <div className="overflow-hidden rounded-3xl border border-[#e8dad7] bg-white shadow-[0_18px_48px_rgba(45,22,22,0.07)] grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-5 flex flex-col justify-between gap-6 border-b border-[#eee4e1] bg-[#fbf6f5] p-[clamp(24px,3.5vw,42px)] lg:border-b-0 lg:border-r">
             <div className="space-y-4">
-              <div />
-              <h1 id="contact-title" className="text-[length:var(--page-title-size)] font-extrabold leading-tight text-heading">
+              <h2 id="contact-details-title" className="text-2xl sm:text-3xl font-extrabold leading-tight text-heading">
                 {contactInfo.companyName}
-              </h1>
+              </h2>
               <p className="text-sm sm:text-base text-copy leading-relaxed">
-                For project inquiries, partnerships, or service requests, please reach out to our team.
+                Reach us directly by email or phone, or submit your enquiry through the form.
               </p>
 
               <div className="grid gap-3 pt-2">
@@ -82,7 +95,6 @@ export default function Contact() {
       <section className="bg-surface [border-top:1px_solid_var(--brand-line)]" aria-labelledby="explore-solutions-title">
         <div className={`${pageWidth} ${sectionSpacing}`}>
           <div className="mb-8">
-            <p className={eyebrow}>Our Services</p>
             <h2 id="explore-solutions-title">Explore Our <span>Solutions.</span></h2>
           </div>
           <AnimatedSection as="div" stagger={100} margin="-40px" className="grid grid-cols-3 gap-5 compact:grid-cols-1">

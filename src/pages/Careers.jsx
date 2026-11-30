@@ -47,18 +47,12 @@ export default function Careers({ onNavigate }) {
       {/* 01 & 02. Be Part of the Energy That Moves Tomorrow. / Work on What Powers the Future. */}
       <section className={`${detailSection} bg-stone-50 border-b border-neutral-200 text-neutral-950`}>
         <Container>
-          <div className="max-w-4xl mx-auto text-center space-y-4">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary block">
-              Careers at Volga Solar Solutions
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-neutral-950">
-              Be Part of the Energy That Moves Tomorrow.
+          <div className="max-w-4xl mx-auto text-center space-y-2">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950">
+              Be Part of the Energy That Moves <span className="text-primary">Tomorrow.</span>
             </h1>
             <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
               Volga Solar Solutions offers opportunities for professionals who are passionate about renewable energy and engineering innovation. We provide a dynamic work environment with opportunities to work on impactful renewable energy projects.
-            </p>
-            <p className="text-base text-neutral-600 leading-relaxed">
-              Renewable energy is shaping the way the world thinks about power, sustainability and infrastructure. At Volga Solar Solutions, professionals have opportunities to be part of this evolving sector through work across renewable energy projects, engineering and operations.
             </p>
           </div>
         </Container>
@@ -131,20 +125,6 @@ export default function Careers({ onNavigate }) {
                 <p className="text-sm text-copy leading-relaxed">
                   We welcome applications from professionals who are passionate about renewable energy and engineering innovation.
                 </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#eadfd9] bg-white/80 p-4 space-y-2.5">
-                <span className="block text-xs font-bold uppercase tracking-wider text-heading">Career Tracks</span>
-                <div className="flex flex-wrap gap-2">
-                  {careerAreas.map((area) => (
-                    <span
-                      key={area.title}
-                      className="rounded-full border border-[#e6dcd9] bg-white px-3 py-1 text-xs font-semibold text-copy"
-                    >
-                      {area.title}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 

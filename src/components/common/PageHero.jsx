@@ -1,4 +1,4 @@
-import { pageWidth, sectionSpacing, eyebrow } from '../../styles/volga';
+import { pageWidth, sectionSpacing } from '../../styles/volga';
 export default function PageHero({ title, highlight, description }) {
   const index = highlight ? title.toLowerCase().indexOf(highlight.toLowerCase()) : -1;
 
@@ -8,7 +8,6 @@ export default function PageHero({ title, highlight, description }) {
         ${pageWidth} ${sectionSpacing} page-intro [&>p:last-child]:[margin:19px_0_23px] [&>p:last-child]:max-w-[62ch]
         [&>p:last-child]:text-[length:1.05rem] [&>p:last-child]:mb-0
       `}>
-        <p className={eyebrow}>Volga Solar Solutions</p>
         <h1>
           {index < 0 ? title : (
             <>

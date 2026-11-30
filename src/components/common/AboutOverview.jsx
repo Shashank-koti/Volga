@@ -13,7 +13,7 @@ export function AboutOverview({ fullPage = false }) {
           [&_h1]:[text-wrap:initial] [&_h2]:[text-wrap:initial] [&>p:not(.brand-kicker)]:mt-[13px]
           [&>p:not(.brand-kicker)]:max-w-[50ch]
         `}>
-          <Heading id="about-title">Volga Solar Solutions</Heading>
+          <Heading id="about-title">The Volga's Story</Heading>
           <p>Volga Solar Solutions delivers innovative, sustainable, and integrated renewable energy solutions tailored to your needs.</p>
           <p>We focus on delivering solutions that enhance plant performance, operational reliability, and long-term asset value.</p>
           <div className={`

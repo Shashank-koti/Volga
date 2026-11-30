@@ -1,5 +1,4 @@
 export const projectsPageData = {
-  title: 'Our Projects',
   headline: 'Supporting Renewable Energy Across Multiple Segments.',
   intro: 'Volga Solar Solutions has supported renewable energy projects across multiple segments, including utility-scale solar plants, rooftop solar and transmission line projects.',
   subIntro: 'Our portfolio reflects our commitment to delivering reliable renewable energy solutions.',
@@ -26,12 +25,12 @@ export const projectsPageData = {
     ],
   },
   presence: {
-    title: 'Our Presence Across India.',
+    title: 'Our Presence Across',
     description: 'Volga Solar Solutions operates across multiple areas in India, supporting renewable energy projects across different segments.',
   },
   customers: {
-    title: 'Our Customers',
-    description: 'Our customers are an important part of our journey in supporting renewable energy projects across multiple segments.',
+    title: 'Our Industry Partners',
+    description: 'Our Industry Partners are an important part of our journey in supporting renewable energy projects across multiple segments.',
   },
   focus: {
     title: 'Project Focus',

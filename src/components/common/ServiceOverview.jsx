@@ -1,4 +1,4 @@
-import { pageWidth, sectionSpacing, eyebrow, button, outlineButton, sectionBar } from '../../styles/volga';
+import { pageWidth, sectionSpacing, button, outlineButton, sectionBar } from '../../styles/volga';
 import { assetManagementData, bessData, rooftopCapexData, rooftopOpexData } from '../../data/services';
 import { quoteFormHash } from '../../data/navigation';
 import { ArrowRight, BatteryCharging, PanelsTopLeft, Sun } from 'lucide-react';
@@ -73,7 +73,6 @@ export default function ServiceOverview({ fullPage = false }) {
         <section className="bg-surface [border-bottom:1px_solid_var(--brand-line)] py-[clamp(38px,5vw,66px)]" aria-labelledby="services-ecosystem-title">
           <div className={pageWidth}>
             <div className="mb-8 max-w-[66ch]">
-              <p className={eyebrow}>Our Services</p>
               <h1 id="services-ecosystem-title" className="text-[length:var(--page-title-size)] font-extrabold tracking-[-.03em] text-heading">
                 Powering Businesses Through <span className="text-primary">Integrated Energy Solutions.</span>
               </h1>
@@ -195,7 +194,7 @@ export default function ServiceOverview({ fullPage = false }) {
   return (
     <section className={`${pageWidth} ${sectionSpacing}`} id="services-overview" aria-labelledby="services-title">
       <div className={sectionBar}>
-        <h2 id="services-title">Our Services</h2>
+        <h2 id="services-title">Our Energy Solutions</h2>
         <a className={outlineButton} href="#/services">View All Services</a>
       </div>
       <div className="grid grid-cols-3 gap-[clamp(12px,1.6vw,23px)] compact:grid-cols-1">
